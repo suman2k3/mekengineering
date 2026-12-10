@@ -1,0 +1,148 @@
+import { Link } from "@tanstack/react-router";
+import { Globe, Mail, MapPin, Phone } from "lucide-react";
+
+import { MekLogo } from "@/components/industrial/MekLogo";
+import { TrustBadges } from "@/components/industrial/TrustBadges";
+
+interface SiteFooterProps {
+  onOpenEnquiry: (productName?: string) => void;
+}
+
+export function SiteFooter({ onOpenEnquiry }: SiteFooterProps) {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="border-t border-border bg-primary text-primary-foreground">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {/* Brand column */}
+          <div className="space-y-4">
+            <MekLogo
+              className="h-9 w-auto"
+              showSubtitle
+              onDark
+              subtitleClassName="text-primary-foreground/65"
+            />
+            <p className="text-sm leading-relaxed text-primary-foreground/75">
+              Established in 1966, MEK Structural Engineering Pvt. Ltd. manufactures, supplies, and
+              exports heavy-duty pallet racking, mezzanine floors, mobile compactors, cable trays,
+              and material handling equipment.
+            </p>
+            <TrustBadges onDark imgClassName="h-6 w-auto" />
+          </div>
+
+          {/* Storage Systems */}
+          <div>
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/90">
+              MEK Product Range
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/75">
+              {[
+                "Slotted Angle Racks",
+                "Pallet & Long Span Racking System",
+                "Mezzanine Floor",
+                "Mobile Compactor",
+                "Die Mould Rack",
+                "Cable Tray",
+              ].map((item) => (
+                <li key={item}>
+                  <button
+                    type="button"
+                    onClick={() => onOpenEnquiry(item)}
+                    className="cursor-pointer text-left transition-colors hover:text-accent"
+                  >
+                    {item}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/90">
+              Navigation
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/75">
+              <li>
+                <Link to="/" className="transition-colors hover:text-accent">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="transition-colors hover:text-accent">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="transition-colors hover:text-accent">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link to="/gallery" className="transition-colors hover:text-accent">
+                  Gallery
+                </Link>
+              </li>
+              <li>
+                <Link to="/products" className="transition-colors hover:text-accent">
+                  Product Catalog
+                </Link>
+              </li>
+              <li>
+                <a href="/#industries" className="transition-colors hover:text-accent">
+                  Industries Served
+                </a>
+              </li>
+              <li>
+                <Link to="/contact" className="transition-colors hover:text-accent">
+                  Contact Us
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact Info from MEK Brochure */}
+          <div>
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/90">
+              Sales Office &amp; Factory
+            </h3>
+            <ul className="mt-4 space-y-3 text-sm text-primary-foreground/75">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <span>
+                  <strong className="text-primary-foreground">Sales:</strong> 4844, Ansari Road, 24
+                  Darya Ganj, New Delhi - 110002
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <span>
+                  <strong className="text-primary-foreground">Factory:</strong> F-525, Phase-2,
+                  UPSIDC, Masuri, Ghaziabad (U.P.) - 201015
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <span>Mob: 9810731110, 9810731193 | Ph: 011-23246279, 23273665</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <span>info@mekengineering.com</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Globe className="h-4 w-4 shrink-0 text-accent" />
+                <span>www.mekengineering.com</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-primary-foreground/60 sm:flex-row">
+          <p>&copy; {currentYear} MEK Structural Engineering Pvt. Ltd. All rights reserved.</p>
+          <p>Where Quality Is Commitment &bull; Est. 1966</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
