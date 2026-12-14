@@ -57,7 +57,7 @@ export function SiteHeader({ onOpenEnquiry }: SiteHeaderProps) {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5 text-xs">
           <div className="flex items-center gap-5 text-primary-foreground/85">
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-accent" />
+              <ShieldCheck className="h-3.5 w-3.5 text-sky-300" />
               Established 1966 &bull; Where Quality Is Commitment
             </span>
             <span className="text-primary-foreground/40">|</span>
@@ -65,9 +65,9 @@ export function SiteHeader({ onOpenEnquiry }: SiteHeaderProps) {
           </div>
           <a
             href="tel:+919810731110"
-            className="inline-flex items-center gap-1.5 font-medium text-primary-foreground/90 transition-colors hover:text-accent"
+            className="inline-flex items-center gap-1.5 font-medium text-primary-foreground/90 transition-colors hover:text-sky-200"
           >
-            <PhoneCall className="h-3.5 w-3.5 text-accent" />
+            <PhoneCall className="h-3.5 w-3.5 text-sky-300" />
             +91 98107 31110 / 98107 31193
           </a>
         </div>

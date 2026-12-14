@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -66,6 +66,14 @@ function Index() {
   const [showAllProducts, setShowAllProducts] = useState(false);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<string | undefined>(undefined);
+  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+    video.muted = true;
+    void Promise.resolve(video.play?.()).catch(() => {});
+  }, []);
 
   const filteredProducts =
     activeGroup === "All"
@@ -85,33 +93,38 @@ function Index() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-primary text-primary-foreground">
+        <section className="relative overflow-hidden bg-white text-slate-900">
           <div className="absolute inset-0">
             <video
+              ref={heroVideoRef}
               autoPlay
               loop
               muted
               playsInline
+              preload="auto"
               poster={HERO_MEDIA.imageUrl}
               aria-label={HERO_MEDIA.imageAlt}
-              className="h-full w-full object-cover object-center opacity-45"
+              onEnded={(event) => {
+                event.currentTarget.currentTime = 0;
+                void Promise.resolve(event.currentTarget.play?.()).catch(() => {});
+              }}
+              className="h-full w-full object-cover object-center"
             >
               <source src={HERO_MEDIA.videoUrl} type="video/mp4" />
             </video>
-            <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/85 to-primary/55" />
           </div>
 
           <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
             <div className="max-w-3xl space-y-6">
-              <Badge className="border-accent/40 bg-accent/15 text-accent hover:bg-accent/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+              <Badge className="border-white/40 bg-primary/90 text-white hover:bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-wider shadow-xs">
                 Est. 1966 &bull; Where Quality Is Commitment
               </Badge>
 
-              <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              <h1 className="font-display text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:text-5xl lg:text-6xl">
                 Premium Industrial Storage Systems &amp; Material Handling Equipment
               </h1>
 
-              <p className="max-w-2xl text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
+              <p className="max-w-2xl text-base leading-relaxed text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)] sm:text-lg">
                 MEK Structural Engineering Pvt. Ltd. manufactures, supplies, and exports Pallet
                 Racks, Slotted Angle Mezzanine Floors, Mobile Compactors, Cable Trays, Goods Lifts,
                 Scissor Lifts, and Dock Levelers crafted from top-grade mild and stainless steel.
@@ -131,7 +144,7 @@ function Index() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+                  className="border-white/40 bg-white/90 text-slate-900 hover:bg-white hover:text-slate-950 shadow-sm"
                 >
                   <a href="#products">
                     Explore {PRODUCT_CATEGORIES_CATALOG.length} Product Categories
@@ -141,13 +154,13 @@ function Index() {
             </div>
 
             {/* Key Metrics Strip */}
-            <div className="mt-14 grid grid-cols-2 gap-4 border-t border-white/15 pt-8 sm:grid-cols-4 lg:gap-8">
+            <div className="mt-14 grid grid-cols-2 gap-4 border-t border-white/25 pt-8 sm:grid-cols-4 lg:gap-8">
               {KEY_METRICS.map((metric) => (
                 <div key={metric.label} className="space-y-1">
-                  <div className="font-display text-2xl font-extrabold text-accent sm:text-3xl">
+                  <div className="font-display text-2xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] sm:text-3xl">
                     {metric.value}
                   </div>
-                  <div className="text-xs font-medium uppercase tracking-wide text-primary-foreground/75 sm:text-sm">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-white/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)] sm:text-sm">
                     {metric.label}
                   </div>
                 </div>
@@ -476,7 +489,7 @@ function Index() {
                     key={pillar.title}
                     className="rounded-xl border border-border bg-card p-6 shadow-xs"
                   >
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-accent">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary text-white">
                       <Icon className="h-5 w-5" />
                     </span>
                     <h3 className="mt-4 font-display text-lg font-bold text-foreground">
@@ -501,7 +514,7 @@ function Index() {
               loading="lazy"
               className="h-full w-full object-cover opacity-25"
             />
-            <div className="absolute inset-0 bg-primary/80" />
+            <div className="absolute inset-0 bg-primary/85" />
           </div>
           <div className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl space-y-2">
@@ -517,7 +530,7 @@ function Index() {
               type="button"
               size="lg"
               onClick={() => handleOpenEnquiry("Custom Turnkey Warehouse Solution")}
-              className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold shrink-0"
+              className="bg-white text-primary hover:bg-sky-50 font-semibold shrink-0 shadow-md"
             >
               Get Free Layout Consultation
               <ArrowRight className="h-4 w-4" />

@@ -54,32 +54,32 @@ function ProductCategoryDetailPage() {
 
       <main className="flex-1">
         {/* Category Header Banner */}
-        <section className="relative overflow-hidden bg-primary py-14 text-primary-foreground sm:py-20">
+        <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-slate-50 via-white to-slate-100 py-14 text-slate-900 sm:py-20">
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
             <nav
               aria-label="Breadcrumb"
-              className="mb-6 inline-flex flex-wrap items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs text-white/85"
+              className="mb-6 inline-flex flex-wrap items-center gap-1.5 rounded-full border border-slate-300/80 bg-white px-3.5 py-1 text-xs text-slate-700 shadow-xs"
             >
-              <Link to="/" className="transition-colors hover:text-accent">
+              <Link to="/" className="transition-colors hover:text-primary">
                 Home
               </Link>
               <ChevronsRight className="h-3.5 w-3.5 text-accent" />
-              <Link to="/products" className="transition-colors hover:text-accent">
+              <Link to="/products" className="transition-colors hover:text-primary">
                 Products
               </Link>
               <ChevronsRight className="h-3.5 w-3.5 text-accent" />
-              <span className="font-semibold text-white">{category.name}</span>
+              <span className="font-semibold text-slate-950">{category.name}</span>
             </nav>
 
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
               <div className="space-y-5 lg:col-span-7">
-                <Badge className="border-accent/40 bg-accent/15 text-accent px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+                <Badge className="border-primary/25 bg-primary/10 text-primary px-3 py-1 text-xs font-semibold uppercase tracking-wider">
                   {category.group}
                 </Badge>
-                <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+                <h1 className="font-display text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
                   {category.name}
                 </h1>
-                <p className="text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
+                <p className="text-base leading-relaxed text-slate-700 sm:text-lg">
                   {category.description}
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
@@ -96,7 +96,7 @@ function ProductCategoryDetailPage() {
                     asChild
                     size="lg"
                     variant="outline"
-                    className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+                    className="border-slate-300 bg-white text-slate-900 hover:bg-slate-100 hover:text-slate-950"
                   >
                     <Link to="/products">
                       <ArrowLeft className="h-4 w-4" />

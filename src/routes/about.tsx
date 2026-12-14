@@ -52,13 +52,6 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
 });
 
-const ABOUT_METRICS = [
-  { value: "1966", label: "Established Heritage" },
-  { value: "14+", label: "Core Storage Lines" },
-  { value: "MS & SS", label: "Certified Raw Steel" },
-  { value: "CNC", label: "Bending, Shearing & Press" },
-];
-
 const MANUFACTURING_STEPS = [
   {
     step: "01",
@@ -163,53 +156,39 @@ function AboutPage() {
 
       <main className="flex-1">
         {/* Modern Architectural Hero Banner */}
-        <section className="relative overflow-hidden bg-primary py-16 text-primary-foreground sm:py-24">
+        <section className="relative overflow-hidden border-b border-border bg-white py-16 text-slate-900 sm:py-20">
           <div className="absolute inset-0">
             <img
-              src="/images/about-banner.jpg"
+              src="/images/page-banner.jpg"
               alt="MEK Structural Engineering warehouse racking facility"
-              className="h-full w-full object-cover object-center opacity-35"
+              className="h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/65" />
           </div>
 
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
             <nav
               aria-label="Breadcrumb"
-              className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs text-white/85 backdrop-blur-xs"
+              className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-slate-300/80 bg-white/85 px-3.5 py-1 text-xs text-slate-700 shadow-xs backdrop-blur-xs"
             >
-              <Link to="/" className="transition-colors hover:text-accent">
+              <Link to="/" className="transition-colors hover:text-primary">
                 Home
               </Link>
               <ChevronsRight className="h-3.5 w-3.5 text-accent" />
-              <span className="font-semibold text-white">About Us</span>
+              <span className="font-semibold text-slate-950">About Us</span>
             </nav>
 
-            <div className="max-w-3xl space-y-5">
-              <Badge className="border-accent/40 bg-accent/15 text-accent hover:bg-accent/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+            <div className="max-w-2xl space-y-5 rounded-2xl border border-white/70 bg-white/85 p-6 shadow-sm backdrop-blur-md sm:p-8">
+              <Badge className="border-primary/25 bg-primary/10 text-primary hover:bg-primary/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
                 Est. 1966 &bull; Best Storage Rack Suppliers
               </Badge>
-              <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+              <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
                 About Us
               </h1>
-              <p className="text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
+              <p className="text-base leading-relaxed text-slate-800 sm:text-lg">
                 Nearly six decades of engineering precision in storage racks, slotted angle
                 mezzanine floors, mobile compactors, and material handling equipment—built on our
                 core promise: <em>Where Quality Is Commitment</em>.
               </p>
-            </div>
-
-            <div className="mt-12 grid grid-cols-2 gap-4 border-t border-white/15 pt-8 sm:grid-cols-4 lg:gap-8">
-              {ABOUT_METRICS.map((item) => (
-                <div key={item.label} className="space-y-1">
-                  <div className="font-display text-2xl font-extrabold text-accent sm:text-3xl">
-                    {item.value}
-                  </div>
-                  <div className="text-xs font-medium uppercase tracking-wide text-primary-foreground/75 sm:text-sm">
-                    {item.label}
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         </section>
@@ -478,7 +457,7 @@ function AboutPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="space-y-1">
-                <span className="text-xs font-bold uppercase tracking-widest text-accent">
+                <span className="text-xs font-bold uppercase tracking-widest text-sky-300">
                   Testimonial
                 </span>
                 <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
@@ -507,7 +486,7 @@ function AboutPage() {
                           <Star key={idx} className="h-4 w-4 fill-current" />
                         ))}
                       </div>
-                      <Quote className="h-7 w-7 text-accent/60" />
+                      <Quote className="h-7 w-7 text-sky-300/70" />
                     </div>
                     <p className="mt-5 text-sm leading-relaxed text-primary-foreground/90 sm:text-base">
                       “{item.quote}”

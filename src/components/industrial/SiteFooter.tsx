@@ -49,7 +49,7 @@ export function SiteFooter({ onOpenEnquiry }: SiteFooterProps) {
                   <button
                     type="button"
                     onClick={() => onOpenEnquiry(item)}
-                    className="cursor-pointer text-left transition-colors hover:text-accent"
+                    className="cursor-pointer text-left transition-colors hover:text-sky-200"
                   >
                     {item}
                   </button>
@@ -65,37 +65,37 @@ export function SiteFooter({ onOpenEnquiry }: SiteFooterProps) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/75">
               <li>
-                <Link to="/" className="transition-colors hover:text-accent">
+                <Link to="/" className="transition-colors hover:text-sky-200">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="transition-colors hover:text-accent">
+                <Link to="/about" className="transition-colors hover:text-sky-200">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="transition-colors hover:text-accent">
+                <Link to="/services" className="transition-colors hover:text-sky-200">
                   Services
                 </Link>
               </li>
               <li>
-                <Link to="/gallery" className="transition-colors hover:text-accent">
+                <Link to="/gallery" className="transition-colors hover:text-sky-200">
                   Gallery
                 </Link>
               </li>
               <li>
-                <Link to="/products" className="transition-colors hover:text-accent">
+                <Link to="/products" className="transition-colors hover:text-sky-200">
                   Product Catalog
                 </Link>
               </li>
               <li>
-                <a href="/#industries" className="transition-colors hover:text-accent">
+                <a href="/#industries" className="transition-colors hover:text-sky-200">
                   Industries Served
                 </a>
               </li>
               <li>
-                <Link to="/contact" className="transition-colors hover:text-accent">
+                <Link to="/contact" className="transition-colors hover:text-sky-200">
                   Contact Us
                 </Link>
               </li>
@@ -109,29 +109,29 @@ export function SiteFooter({ onOpenEnquiry }: SiteFooterProps) {
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-primary-foreground/75">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
                 <span>
                   <strong className="text-primary-foreground">Sales:</strong> 4844, Ansari Road, 24
                   Darya Ganj, New Delhi - 110002
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
                 <span>
                   <strong className="text-primary-foreground">Factory:</strong> F-525, Phase-2,
                   UPSIDC, Masuri, Ghaziabad (U.P.) - 201015
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
                 <span>Mob: 9810731110, 9810731193 | Ph: 011-23246279, 23273665</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
                 <span>info@mekengineering.com</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Globe className="h-4 w-4 shrink-0 text-accent" />
+                <Globe className="h-4 w-4 shrink-0 text-sky-300" />
                 <span>www.mekengineering.com</span>
               </li>
             </ul>

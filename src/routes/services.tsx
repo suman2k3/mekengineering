@@ -138,36 +138,35 @@ function ServicesPage() {
 
       <main className="flex-1">
         {/* Modern Services Hero Banner */}
-        <section className="relative overflow-hidden bg-primary py-16 text-primary-foreground sm:py-24">
+        <section className="relative overflow-hidden border-b border-border bg-white py-16 text-slate-900 sm:py-24">
           <div className="absolute inset-0">
             <img
-              src="/images/about-banner.jpg"
+              src="/images/page-banner.jpg"
               alt="MEK Structural Engineering warehouse services"
-              className="h-full w-full object-cover object-center opacity-30"
+              className="h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/65" />
           </div>
 
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
             <nav
               aria-label="Breadcrumb"
-              className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs text-white/85 backdrop-blur-xs"
+              className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-slate-300/80 bg-white/85 px-3.5 py-1 text-xs text-slate-700 shadow-xs backdrop-blur-xs"
             >
-              <Link to="/" className="transition-colors hover:text-accent">
+              <Link to="/" className="transition-colors hover:text-primary">
                 Home
               </Link>
               <ChevronsRight className="h-3.5 w-3.5 text-accent" />
-              <span className="font-semibold text-white">Services</span>
+              <span className="font-semibold text-slate-950">Services</span>
             </nav>
 
-            <div className="max-w-3xl space-y-5">
-              <Badge className="border-accent/40 bg-accent/15 text-accent hover:bg-accent/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+            <div className="max-w-2xl space-y-5 rounded-2xl border border-white/70 bg-white/85 p-6 shadow-sm backdrop-blur-md sm:p-8">
+              <Badge className="border-primary/25 bg-primary/10 text-primary hover:bg-primary/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
                 End-to-End Storage Lifecycle
               </Badge>
-              <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+              <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
                 Engineering &amp; Turnkey Services
               </h1>
-              <p className="text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
+              <p className="text-base leading-relaxed text-slate-800 sm:text-lg">
                 From initial space consultancy and CAD layout designing to A-to-Z installation and
                 lifelong after-sales care, MEK Structural Engineering supports every phase of your
                 storage infrastructure.
@@ -179,9 +178,9 @@ function ServicesPage() {
                   <a
                     key={service.id}
                     href={`#${service.id}`}
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground sm:text-sm"
+                    className="group inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-900 shadow-xs transition-colors hover:border-primary hover:bg-primary hover:text-white sm:text-sm"
                   >
-                    <span className="text-accent group-hover:text-current">{service.step}</span>
+                    <span className="text-primary group-hover:text-white">{service.step}</span>
                     {service.title}
                   </a>
                 ))}

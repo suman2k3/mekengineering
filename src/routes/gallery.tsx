@@ -290,49 +290,48 @@ function GalleryPage() {
 
       <main className="flex-1">
         {/* Modern Gallery Hero Banner */}
-        <section className="relative overflow-hidden bg-primary py-16 text-primary-foreground sm:py-20">
+        <section className="relative overflow-hidden border-b border-border bg-white py-16 text-slate-900 sm:py-20">
           <div className="absolute inset-0">
             <img
-              src="/images/gallery/gallery-06.jpg"
+              src="/images/page-banner.jpg"
               alt="MEK Structural Engineering warehouse pallet racking installation"
-              className="h-full w-full object-cover object-center opacity-30"
+              className="h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/65" />
           </div>
 
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
             <nav
               aria-label="Breadcrumb"
-              className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs text-white/85 backdrop-blur-xs"
+              className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-slate-300/80 bg-white/85 px-3.5 py-1 text-xs text-slate-700 shadow-xs backdrop-blur-xs"
             >
-              <Link to="/" className="transition-colors hover:text-accent">
+              <Link to="/" className="transition-colors hover:text-primary">
                 Home
               </Link>
               <ChevronsRight className="h-3.5 w-3.5 text-accent" />
-              <span className="font-semibold text-white">Gallery</span>
+              <span className="font-semibold text-slate-950">Gallery</span>
             </nav>
 
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-              <div className="max-w-2xl space-y-4">
-                <Badge className="border-accent/40 bg-accent/15 text-accent hover:bg-accent/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+              <div className="max-w-2xl space-y-4 rounded-2xl border border-white/70 bg-white/85 p-6 shadow-sm backdrop-blur-md sm:p-8">
+                <Badge className="border-primary/25 bg-primary/10 text-primary hover:bg-primary/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
                   <Camera className="mr-1.5 h-3.5 w-3.5" />
                   Installations &amp; 3D CAD Engineering
                 </Badge>
-                <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+                <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
                   Project &amp; Product Gallery
                 </h1>
-                <p className="text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
+                <p className="text-base leading-relaxed text-slate-800 sm:text-lg">
                   Browse real warehouse installations, die mould racks, mobile compactors, and 3D
                   structural engineering layouts delivered by MEK Structural Engineering Pvt. Ltd.
                 </p>
               </div>
 
-              <div className="flex items-center gap-6 border-t border-white/15 pt-4 lg:border-t-0 lg:pt-0">
+              <div className="flex items-center gap-6 rounded-2xl border border-white/70 bg-white/85 px-6 py-4 shadow-sm backdrop-blur-md">
                 <div>
-                  <div className="font-display text-3xl font-extrabold text-accent">
+                  <div className="font-display text-3xl font-extrabold text-primary">
                     {GALLERY_ITEMS.length}
                   </div>
-                  <div className="text-xs font-medium uppercase tracking-wider text-primary-foreground/75">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-slate-800">
                     Featured Projects
                   </div>
                 </div>
