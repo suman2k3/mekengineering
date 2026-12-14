@@ -105,16 +105,9 @@ export function SiteFooter({ onOpenEnquiry }: SiteFooterProps) {
           {/* Contact Info from MEK Brochure */}
           <div>
             <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/90">
-              Sales Office &amp; Factory
+              Factory &amp; Contact
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-primary-foreground/75">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
-                <span>
-                  <strong className="text-primary-foreground">Sales:</strong> 4844, Ansari Road, 24
-                  Darya Ganj, New Delhi - 110002
-                </span>
-              </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
                 <span>
@@ -124,7 +117,7 @@ export function SiteFooter({ onOpenEnquiry }: SiteFooterProps) {
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
-                <span>Mob: 9810731110, 9810731193 | Ph: 011-23246279, 23273665</span>
+                <span>Mob: +91 98107 31110, +91 98107 31193</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />

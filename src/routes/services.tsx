@@ -107,8 +107,8 @@ const SERVICES_DATA = [
     title: "After Sales Services",
     subtitle: "Long-Term Preservation, Repairs & Client Support",
     icon: Headset,
-    imageUrl: "/images/about-material-handling.jpg",
-    imageAlt: "Ongoing warehouse support and material handling maintenance",
+    imageUrl: "/images/services/after-sales-service.jpg",
+    imageAlt: "MEK 24/7 after sales service and customer support",
     paragraphs: [
       "Once you partner with MEK, our relationship continues well beyond commissioning. We stand behind our products across every stage—ensuring you never face operational inconvenience and always have responsive engineering support.",
       "Our after-sales service includes periodic or on-demand preservation, inspection, and repair of equipment supplied by us—both during and after the warranty stage—alongside ongoing client support and expansion upgrades.",

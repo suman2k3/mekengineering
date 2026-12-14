@@ -1,10 +1,10 @@
-import { Building2, Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 
 import { CONTACT_RECIPIENT_EMAIL, GMB_SHARE_URL } from "@/data/industrial-storage";
 
 export function ContactInfoCards() {
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
       {/* Manufacturing Unit Card */}
       <article className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-xs">
         <div className="space-y-3">
@@ -27,30 +27,13 @@ export function ContactInfoCards() {
         </a>
       </article>
 
-      {/* Sales Office Card */}
-      <article className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-xs">
-        <div className="space-y-3">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent">
-            <Building2 className="h-5 w-5" />
-          </span>
-          <h3 className="font-display text-lg font-bold text-foreground">Sales Office</h3>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            4844, Ansari Road, 24 Darya Ganj, New Delhi - 110002
-          </p>
-        </div>
-        <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-          <Clock className="h-3.5 w-3.5 text-accent" />
-          Mon – Sat: 9:30 AM – 6:30 PM
-        </span>
-      </article>
-
-      {/* Phone & Fax Card */}
+      {/* Phone Card */}
       <article className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-xs">
         <div className="space-y-3">
           <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent">
             <Phone className="h-5 w-5" />
           </span>
-          <h3 className="font-display text-lg font-bold text-foreground">Phone &amp; Fax</h3>
+          <h3 className="font-display text-lg font-bold text-foreground">Phone</h3>
           <div className="space-y-1 text-sm text-muted-foreground">
             <p>
               <strong className="text-foreground">Mob:</strong>{" "}
@@ -62,15 +45,12 @@ export function ContactInfoCards() {
                 +91 98107 31193
               </a>
             </p>
-            <p>
-              <strong className="text-foreground">Ph:</strong> 011-23246279, 011-23273665,
-              011-40107296
-            </p>
-            <p>
-              <strong className="text-foreground">Fax:</strong> 011-23260312
-            </p>
           </div>
         </div>
+        <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+          <Clock className="h-3.5 w-3.5 text-accent" />
+          Mon – Sat: 9:30 AM – 6:30 PM
+        </span>
       </article>
 
       {/* Email Card */}

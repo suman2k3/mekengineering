@@ -286,9 +286,10 @@ describe("MEK Industrial Storage Homepage", () => {
       screen.getByRole("heading", { name: /Why Choose MEK Structural Engineering/i }),
     ).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Manufacturing Unit" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Sales Office" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Phone & Fax" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Phone" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Email Desk" })).toBeInTheDocument();
+    expect(screen.queryByText(/4844/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/011-/)).not.toBeInTheDocument();
   });
 
   it("renders the /services page with all 4 service sections", () => {

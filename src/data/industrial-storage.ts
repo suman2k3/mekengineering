@@ -404,12 +404,12 @@ export const INDUSTRIES_SERVED: IndustryItem[] = [
   },
   {
     id: "heavy-industry",
-    name: "Biotech, Heavy Engineering & Steel",
+    name: "Heavy Engineering & Steel",
     description:
-      "Cantilever racks for long/circular steel goods alongside illuminated and darkroom tissue culture racks for biotechnology labs.",
-    systems: "Cantilever Racks, Tissue Culture Racks, Heavy Duty Racks",
+      "Cantilever racks for long and circular steel goods alongside heavy-duty multi-tier racking for manufacturing plants.",
+    systems: "Cantilever Racks, Heavy Duty Racks, Pallet Racking",
     imageUrl: "/images/industries/biotech-heavy-steel.jpg",
-    imageAlt: "Heavy engineering and specialized industrial storage",
+    imageAlt: "Heavy engineering and steel industrial storage",
   },
 ];
 

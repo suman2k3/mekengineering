@@ -17,7 +17,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Contact MEK Structural Engineering Pvt. Ltd. — Sales Office in New Delhi, Manufacturing Unit in Ghaziabad, Google Business Profile map, phone numbers, and enquiry form.",
+          "Contact MEK Structural Engineering Pvt. Ltd. — Manufacturing Unit in Ghaziabad, Google Business Profile map, phone numbers, and enquiry form.",
       },
       {
         property: "og:title",
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/contact")({
       {
         property: "og:description",
         content:
-          "Contact MEK Structural Engineering Pvt. Ltd. — Sales Office in New Delhi, Manufacturing Unit in Ghaziabad, Google Business Profile map, phone numbers, and enquiry form.",
+          "Contact MEK Structural Engineering Pvt. Ltd. — Manufacturing Unit in Ghaziabad, Google Business Profile map, phone numbers, and enquiry form.",
       },
     ],
   }),
@@ -71,7 +71,7 @@ function ContactPage() {
 
             <div className="max-w-2xl space-y-4 rounded-2xl border border-white/70 bg-white/85 p-6 shadow-sm backdrop-blur-md sm:p-8">
               <Badge className="border-primary/25 bg-primary/10 text-primary hover:bg-primary/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
-                Sales Office &amp; Manufacturing Unit
+                Manufacturing Unit &amp; Enquiry Desk
               </Badge>
               <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
                 Contact MEK Structural Engineering
