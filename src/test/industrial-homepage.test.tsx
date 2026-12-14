@@ -151,7 +151,7 @@ describe("MEK Industrial Storage Homepage", () => {
     ).toHaveAttribute("href", expect.stringContaining("mailto:info@mekengineering.com"));
   });
 
-  it("renders the hero background video with poster fallback", () => {
+  it("renders the hero background video without an old poster flash", () => {
     const { container } = render(<IndexComponent />);
 
     const video = container.querySelector("video");
@@ -159,7 +159,7 @@ describe("MEK Industrial Storage Homepage", () => {
     expect(video).toHaveAttribute("autoplay");
     expect(video).toHaveAttribute("loop");
     expect(video).toHaveAttribute("playsinline");
-    expect(video).toHaveAttribute("poster");
+    expect(video).not.toHaveAttribute("poster");
 
     const source = video?.querySelector("source");
     expect(source).toHaveAttribute("src", "/videos/warehouse-hero.mp4");

@@ -93,7 +93,7 @@ function Index() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-white text-slate-900">
+        <section className="relative overflow-hidden bg-slate-100 text-slate-900">
           <div className="absolute inset-0">
             <video
               ref={heroVideoRef}
@@ -102,7 +102,6 @@ function Index() {
               muted
               playsInline
               preload="auto"
-              poster={HERO_MEDIA.imageUrl}
               aria-label={HERO_MEDIA.imageAlt}
               onEnded={(event) => {
                 event.currentTarget.currentTime = 0;
