@@ -7,10 +7,6 @@ import mezzanineFloorAsset from "@/assets/industrial/mezzanine-floor.asset.json"
 import mobileCompactorAsset from "@/assets/industrial/mobile-compactor.asset.json";
 import multiTierRackingAsset from "@/assets/industrial/multi-tier-racking.asset.json";
 import palletRackAsset from "@/assets/industrial/pallet-rack.asset.json";
-import steelFabricationAsset from "@/assets/industrial/steel-fabrication.asset.json";
-import warehouseCtaAsset from "@/assets/industrial/warehouse-cta.asset.json";
-import warehouseEngineeringAsset from "@/assets/industrial/warehouse-engineering.asset.json";
-import warehouseHeroAsset from "@/assets/industrial/warehouse-hero.asset.json";
 
 // Single recipient email for all enquiry/contact forms and popups — update here when ready.
 export const CONTACT_RECIPIENT_EMAIL = "info@mekengineering.com";
@@ -142,7 +138,7 @@ export const OUR_CLIENTS: ClientItem[] = [
 
 export const HERO_MEDIA = {
   videoUrl: "/videos/warehouse-hero.mp4",
-  imageUrl: warehouseHeroAsset.url,
+  imageUrl: "/images/about-banner.jpg",
   imageAlt: "MEK Structural Engineering heavy-duty warehouse pallet racking installation",
 };
 
@@ -154,7 +150,7 @@ export const ENGINEERING_MEDIA = {
 };
 
 export const CTA_MEDIA = {
-  imageUrl: warehouseCtaAsset.url,
+  imageUrl: "/images/gallery/gallery-06.jpg",
   imageAlt: "MEK Structural Engineering industrial storage aisle",
 };
 

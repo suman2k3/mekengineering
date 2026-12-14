@@ -40,6 +40,20 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
+
+    // Recover automatically once when a new deployment invalidates cached lazy route chunks.
+    const message = error instanceof Error ? error.message : String(error ?? "");
+    const isChunkError =
+      /Failed to fetch dynamically imported module|Importing a module script failed|Loading chunk/i.test(
+        message,
+      );
+    if (isChunkError && typeof window !== "undefined") {
+      const reloadKey = "mek_chunk_reload_attempted";
+      if (!window.sessionStorage.getItem(reloadKey)) {
+        window.sessionStorage.setItem(reloadKey, "1");
+        window.location.reload();
+      }
+    }
   }, [error]);
 
   return (
