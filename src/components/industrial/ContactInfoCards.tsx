@@ -13,7 +13,7 @@ export function ContactInfoCards() {
           </span>
           <h3 className="font-display text-lg font-bold text-foreground">Manufacturing Unit</h3>
           <p className="text-sm leading-relaxed text-muted-foreground">
-            F-525, Phase-2, UPSIDC, M.G. Road Industrial Area, Masuri, Ghaziabad (U.P.) - 201015
+            F-525, F-538, Phase-2, UPSIDC, M.G. Road Industrial Area, Masuri, Ghaziabad (U.P.) - 201015
           </p>
         </div>
         <a

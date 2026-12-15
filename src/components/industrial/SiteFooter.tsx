@@ -117,7 +117,7 @@ export function SiteFooter({ onOpenEnquiry }: SiteFooterProps) {
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
                 <span>
-                  <strong className="text-primary-foreground">Factory:</strong> F-525, Phase-2,
+                  <strong className="text-primary-foreground">Factory:</strong> F-525, F-538, Phase-2,
                   UPSIDC, Masuri, Ghaziabad (U.P.) - 201015
                 </span>
               </li>

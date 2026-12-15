@@ -97,7 +97,7 @@ export default function ContactPage() {
                         MEK Structural Engineering Pvt. Ltd.
                       </div>
                       <div className="text-muted-foreground">
-                        F-525, Phase-2, UPSIDC, Masuri, Ghaziabad
+                        F-525, F-538, Phase-2, UPSIDC, Masuri, Ghaziabad
                       </div>
                     </div>
                     <Button
