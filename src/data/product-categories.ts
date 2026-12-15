@@ -379,7 +379,8 @@ export const PRODUCT_CATEGORIES_CATALOG: ProductCategoryItem[] = [
       "Corrosion-resistant mild steel and galvanized pallets engineered for heavy racking loads, high-temperature zones, and long service life.",
     variants: ["Two-Way Steel Pallet", "Four-Way Forklift Pallet", "Galvanized Metal Pallet"],
     application: "Heavy Manufacturing, Pharma & Export Warehousing",
-    imageUrl: "/images/gallery/gallery-12.jpg",
+    imageUrl: "/images/products/metal-pallet.webp",
+    bannerImageUrl: "/images/products/metal-pallets-banner.jpg",
     overview: [
       "Metal Pallets are fabricated from high-tensile mild steel and galvanized (GI) channels to replace wooden pallets in heavy-load, high-hygiene, and automated warehouse environments.",
       "Unlike wood, steel pallets never splinter, absorb moisture, or harbor pests—providing consistent structural deflection performance on selective, drive-in, and shuttle racks.",
@@ -391,7 +392,7 @@ export const PRODUCT_CATEGORIES_CATALOG: ProductCategoryItem[] = [
       "Long service life and 100% recyclability lower total cost of ownership.",
     ],
     galleryImages: [
-      "/images/gallery/gallery-12.jpg",
+      "/images/products/metal-pallet.webp",
       "/images/categories/plastic-pallets.jpg",
       "/images/gallery/gallery-14.jpg",
     ],
@@ -406,6 +407,7 @@ export const PRODUCT_CATEGORIES_CATALOG: ProductCategoryItem[] = [
     variants: ["Perforated Cable Tray", "Ladder Type Cable Tray", "GI Cable Raceway"],
     application: "Factories, Power Plants, Data Centers & Commercial",
     imageUrl: "/images/cable-tray.jpg",
+    bannerImageUrl: "/images/products/cable-trays-banner.jpg",
     overview: [
       "MEK Cable Trays provide structured overhead and wall-mounted pathways to route, support, and protect heavy power cables, instrumentation wiring, and data networks across industrial plants.",
       "Manufactured in Perforated, Ladder Type, and GI Raceway profiles with matching bends, tees, couplers, and reducers in galvanized, powder-coated, and stainless-steel finishes.",
@@ -432,6 +434,7 @@ export const PRODUCT_CATEGORIES_CATALOG: ProductCategoryItem[] = [
     variants: ["6-Door Industrial Locker", "12-Door Staff Locker", "18-Door Factory Locker"],
     application: "Factories, Hospitals, Warehouses & Institutions",
     imageUrl: "/images/worker-locker-storewell.jpg",
+    bannerImageUrl: "/images/products/worker-lockers-banner.jpg",
     overview: [
       "MEK Worker Lockers are heavy-gauge CRC steel lockers engineered for factory change rooms, hospitals, warehouses, and institutions to securely store staff uniforms, PPE, and personal belongings.",
       "Finished in 7-tank pretreated, anti-corrosion powder coat with louvered ventilation doors, reinforced hinges, and padlock or cam-lock latches across 6-door, 12-door, and 18-door layouts.",

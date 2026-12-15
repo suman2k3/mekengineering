@@ -30,7 +30,12 @@ export function SiteHeader({ onOpenEnquiry }: SiteHeaderProps) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      const y = window.scrollY;
+      setIsScrolled((prev) => {
+        if (y > 80) return true;
+        if (y < 12) return false;
+        return prev;
+      });
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
