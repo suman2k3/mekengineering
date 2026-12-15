@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown, Menu, PhoneCall, ShieldCheck, X } from "lucide-react";
 
 import { MekLogo } from "@/components/industrial/MekLogo";
+import { SocialLinks } from "@/components/industrial/SocialLinks";
 import { TrustBadges } from "@/components/industrial/TrustBadges";
 import { Button } from "@/components/ui/button";
 import { CATEGORY_GROUPS, PRODUCT_CATEGORIES_CATALOG } from "@/data/product-categories";
@@ -63,13 +64,17 @@ export function SiteHeader({ onOpenEnquiry }: SiteHeaderProps) {
             <span className="text-primary-foreground/40">|</span>
             <span>info@mekengineering.com</span>
           </div>
-          <a
-            href="tel:+919810731110"
-            className="inline-flex items-center gap-1.5 font-medium text-primary-foreground/90 transition-colors hover:text-sky-200"
-          >
-            <PhoneCall className="h-3.5 w-3.5 text-sky-300" />
-            +91 98107 31110 / 98107 31193
-          </a>
+          <div className="flex items-center gap-4">
+            <a
+              href="tel:+919810731193"
+              className="inline-flex items-center gap-1.5 font-medium text-primary-foreground/90 transition-colors hover:text-sky-200"
+            >
+              <PhoneCall className="h-3.5 w-3.5 text-sky-300" />
+              +91 98107 31193 / 98107 31110
+            </a>
+            <span className="text-primary-foreground/40">|</span>
+            <SocialLinks />
+          </div>
         </div>
       </div>
 
@@ -145,8 +150,7 @@ export function SiteHeader({ onOpenEnquiry }: SiteHeaderProps) {
                             {items.map((cat) => (
                               <li key={cat.slug}>
                                 <Link
-                                  to="/products/$slug"
-                                  params={{ slug: cat.slug }}
+                                  to={`/products/${cat.slug}`}
                                   role="menuitem"
                                   onClick={() => setProductsDropdownOpen(false)}
                                   className="block rounded-md px-2 py-1 text-xs font-semibold text-foreground/85 transition-colors hover:bg-secondary hover:text-accent"
@@ -244,6 +248,12 @@ export function SiteHeader({ onOpenEnquiry }: SiteHeaderProps) {
             Gallery
           </Link>
           <Link
+            to="/blog"
+            className="whitespace-nowrap text-[15px] font-bold text-foreground/85 transition-colors hover:text-accent xl:text-base [&.active]:text-accent"
+          >
+            Blog
+          </Link>
+          <Link
             to="/contact"
             className="whitespace-nowrap text-[15px] font-bold text-foreground/85 transition-colors hover:text-accent xl:text-base [&.active]:text-accent"
           >
@@ -310,8 +320,7 @@ export function SiteHeader({ onOpenEnquiry }: SiteHeaderProps) {
                   {PRODUCT_CATEGORIES_CATALOG.map((cat) => (
                     <Link
                       key={cat.slug}
-                      to="/products/$slug"
-                      params={{ slug: cat.slug }}
+                      to={`/products/${cat.slug}`}
                       onClick={handleNavClick}
                       className="rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-accent"
                     >
@@ -355,6 +364,13 @@ export function SiteHeader({ onOpenEnquiry }: SiteHeaderProps) {
               className="rounded-md px-3 py-2.5 text-base font-bold text-foreground/90 transition-colors hover:bg-secondary [&.active]:bg-secondary [&.active]:text-accent"
             >
               Gallery
+            </Link>
+            <Link
+              to="/blog"
+              onClick={handleNavClick}
+              className="rounded-md px-3 py-2.5 text-base font-bold text-foreground/90 transition-colors hover:bg-secondary [&.active]:bg-secondary [&.active]:text-accent"
+            >
+              Blog
             </Link>
             <Link
               to="/contact"

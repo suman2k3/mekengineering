@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle2,
@@ -34,34 +34,12 @@ import {
   type CategoryGroup,
 } from "@/data/product-categories";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "MEK Structural Engineering Pvt. Ltd. — Industrial Storage & Racking Systems" },
-      {
-        name: "description",
-        content:
-          "Established 1966. Manufacturers and exporters of pallet racking, mezzanine floors, slotted angle racks, mobile compactors, cable trays, and material handling equipment.",
-      },
-      {
-        property: "og:title",
-        content: "MEK Structural Engineering Pvt. Ltd. — Industrial Storage & Racking Systems",
-      },
-      {
-        property: "og:description",
-        content:
-          "Established 1966. Manufacturers and exporters of pallet racking, mezzanine floors, slotted angle racks, mobile compactors, cable trays, and material handling equipment.",
-      },
-    ],
-  }),
-  component: Index,
-});
-
 const PILLAR_ICONS = [ShieldCheck, Factory, Compass, Wrench];
 
-function Index() {
+export default function Index() {
+  useEffect(() => {
+    document.title = "MEK Structural Engineering Pvt. Ltd. — Industrial Storage & Racking Systems";
+  }, []);
   const [activeGroup, setActiveGroup] = useState<CategoryGroup>("All");
   const [showAllProducts, setShowAllProducts] = useState(false);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
@@ -247,8 +225,7 @@ function Index() {
                   className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-xs transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-md"
                 >
                   <Link
-                    to="/products/$slug"
-                    params={{ slug: product.slug }}
+                    to={`/products/${product.slug}`}
                     className="relative aspect-[16/10] overflow-hidden bg-muted"
                   >
                     <img
@@ -268,8 +245,7 @@ function Index() {
 
                   <div className="flex flex-1 flex-col p-5">
                     <Link
-                      to="/products/$slug"
-                      params={{ slug: product.slug }}
+                      to={`/products/${product.slug}`}
                       className="font-display text-xl font-bold text-foreground transition-colors hover:text-accent"
                     >
                       {product.name}
@@ -295,7 +271,7 @@ function Index() {
 
                     <div className="mt-5 flex items-center gap-2 border-t border-border pt-4">
                       <Button asChild variant="outline" className="flex-1 font-semibold">
-                        <Link to="/products/$slug" params={{ slug: product.slug }}>
+                        <Link to={`/products/${product.slug}`}>
                           Explore Category
                           <ArrowRight className="h-4 w-4" />
                         </Link>

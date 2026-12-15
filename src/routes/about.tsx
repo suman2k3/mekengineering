@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Award,
@@ -28,29 +28,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-
-export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Us — MEK Structural Engineering Pvt. Ltd." },
-      {
-        name: "description",
-        content:
-          "Established in 1966, MEK Structural Engineering Pvt. Ltd. manufactures, supplies, and exports industrial storage racks, mezzanine floors, and material handling equipment.",
-      },
-      {
-        property: "og:title",
-        content: "About Us — MEK Structural Engineering Pvt. Ltd.",
-      },
-      {
-        property: "og:description",
-        content:
-          "Established in 1966, MEK Structural Engineering Pvt. Ltd. manufactures, supplies, and exports industrial storage racks, mezzanine floors, and material handling equipment.",
-      },
-    ],
-  }),
-  component: AboutPage,
-});
 
 const MANUFACTURING_STEPS = [
   {
@@ -138,7 +115,10 @@ const TESTIMONIALS = [
   },
 ];
 
-function AboutPage() {
+export default function AboutPage() {
+  useEffect(() => {
+    document.title = "About Us — MEK Structural Engineering Pvt. Ltd.";
+  }, []);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<string | undefined>(undefined);
   const [activeCertificate, setActiveCertificate] = useState<
@@ -177,7 +157,7 @@ function AboutPage() {
               <span className="font-semibold text-slate-950">About Us</span>
             </nav>
 
-            <div className="max-w-2xl space-y-5 rounded-2xl border border-white/70 bg-white/85 p-6 shadow-sm backdrop-blur-md sm:p-8">
+            <div className="max-w-2xl space-y-5 rounded-2xl border border-white/50 bg-white/50 p-6 shadow-sm backdrop-blur-sm sm:p-8">
               <Badge className="border-primary/25 bg-primary/10 text-primary hover:bg-primary/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
                 Est. 1966 &bull; Best Storage Rack Suppliers
               </Badge>

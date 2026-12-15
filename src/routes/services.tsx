@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle2,
@@ -15,29 +15,6 @@ import { SiteFooter } from "@/components/industrial/SiteFooter";
 import { SiteHeader } from "@/components/industrial/SiteHeader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-
-export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Services — MEK Structural Engineering Pvt. Ltd." },
-      {
-        name: "description",
-        content:
-          "End-to-end industrial storage services from MEK Structural Engineering: Consultancy, CAD Designing, Turnkey Installation, and After Sales Services.",
-      },
-      {
-        property: "og:title",
-        content: "Services — MEK Structural Engineering Pvt. Ltd.",
-      },
-      {
-        property: "og:description",
-        content:
-          "End-to-end industrial storage services from MEK Structural Engineering: Consultancy, CAD Designing, Turnkey Installation, and After Sales Services.",
-      },
-    ],
-  }),
-  component: ServicesPage,
-});
 
 const SERVICES_DATA = [
   {
@@ -123,7 +100,10 @@ const SERVICES_DATA = [
   },
 ];
 
-function ServicesPage() {
+export default function ServicesPage() {
+  useEffect(() => {
+    document.title = "Services — MEK Structural Engineering Pvt. Ltd.";
+  }, []);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<string | undefined>(undefined);
 
@@ -159,7 +139,7 @@ function ServicesPage() {
               <span className="font-semibold text-slate-950">Services</span>
             </nav>
 
-            <div className="max-w-2xl space-y-5 rounded-2xl border border-white/70 bg-white/85 p-6 shadow-sm backdrop-blur-md sm:p-8">
+            <div className="max-w-2xl space-y-5 rounded-2xl border border-white/50 bg-white/50 p-6 shadow-sm backdrop-blur-sm sm:p-8">
               <Badge className="border-primary/25 bg-primary/10 text-primary hover:bg-primary/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
                 End-to-End Storage Lifecycle
               </Badge>

@@ -1,7 +1,8 @@
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router-dom";
 import { Globe, Mail, MapPin, Phone } from "lucide-react";
 
 import { MekLogo } from "@/components/industrial/MekLogo";
+import { SocialLinks } from "@/components/industrial/SocialLinks";
 import { TrustBadges } from "@/components/industrial/TrustBadges";
 
 interface SiteFooterProps {
@@ -85,6 +86,11 @@ export function SiteFooter({ onOpenEnquiry }: SiteFooterProps) {
                 </Link>
               </li>
               <li>
+                <Link to="/blog" className="transition-colors hover:text-sky-200">
+                  Blog
+                </Link>
+              </li>
+              <li>
                 <Link to="/products" className="transition-colors hover:text-sky-200">
                   Product Catalog
                 </Link>
@@ -117,7 +123,7 @@ export function SiteFooter({ onOpenEnquiry }: SiteFooterProps) {
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
-                <span>Mob: +91 98107 31110, +91 98107 31193</span>
+                <span>Mob: +91 98107 31193, +91 98107 31110</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
@@ -128,6 +134,9 @@ export function SiteFooter({ onOpenEnquiry }: SiteFooterProps) {
                 <span>www.mekengineering.com</span>
               </li>
             </ul>
+            <div className="mt-4">
+              <SocialLinks variant="footer" />
+            </div>
           </div>
         </div>
 

@@ -2,9 +2,8 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@tanstack/react-router", async () => {
-  const actual =
-    await vi.importActual<typeof import("@tanstack/react-router")>("@tanstack/react-router");
+vi.mock("react-router-dom", async () => {
+  const actual = await vi.importActual<typeof import("react-router-dom")>("react-router-dom");
   return {
     ...actual,
     Link: ({
@@ -23,16 +22,15 @@ vi.mock("@tanstack/react-router", async () => {
   };
 });
 
-import { Route } from "@/routes/index";
-import { Route as AboutRoute } from "@/routes/about";
-import { Route as ContactRoute } from "@/routes/contact";
-import { Route as GalleryRoute } from "@/routes/gallery";
-import { Route as ProductsRoute } from "@/routes/products/index";
-import { Route as ServicesRoute } from "@/routes/services";
+import IndexComponent from "@/routes/index";
+import AboutComponent from "@/routes/about";
+import BlogComponent from "@/routes/blog";
+import ContactComponent from "@/routes/contact";
+import GalleryComponent from "@/routes/gallery";
+import ProductsComponent from "@/routes/products/index";
+import ServicesComponent from "@/routes/services";
 
 describe("MEK Industrial Storage Homepage", () => {
-  const IndexComponent = Route.options.component!;
-
   it("renders MEK logo and branding in both header and footer", () => {
     render(<IndexComponent />);
 
@@ -83,23 +81,23 @@ describe("MEK Industrial Storage Homepage", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("filters MEK storage products by category tab and expands from 6 to all 23 via dropdown button", () => {
+  it("filters MEK storage products by category tab and expands from 6 to all 16 via dropdown button", () => {
     render(<IndexComponent />);
 
     // Initially only 6 products are shown on the homepage
     expect(screen.getAllByRole("button", { name: /enquire now/i })).toHaveLength(6);
 
-    // Clicking the dropdown toggle near the filter reveals all 23 products
-    const toggleAllBtn = screen.getByRole("button", { name: /view all \(23\)/i });
+    // Clicking the dropdown toggle near the filter reveals all 16 products
+    const toggleAllBtn = screen.getByRole("button", { name: /view all \(16\)/i });
     expect(toggleAllBtn).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(toggleAllBtn);
-    expect(screen.getAllByRole("button", { name: /enquire now/i })).toHaveLength(23);
+    expect(screen.getAllByRole("button", { name: /enquire now/i })).toHaveLength(16);
 
     fireEvent.click(screen.getByRole("tab", { name: "Racking & Mezzanines" }));
-    expect(screen.getAllByRole("button", { name: /enquire now/i })).toHaveLength(8);
+    expect(screen.getAllByRole("button", { name: /enquire now/i })).toHaveLength(7);
 
-    fireEvent.click(screen.getByRole("tab", { name: "Material Handling & Cranes" }));
-    expect(screen.getAllByRole("button", { name: /enquire now/i })).toHaveLength(3);
+    fireEvent.click(screen.getByRole("tab", { name: "High-Density & Specialized" }));
+    expect(screen.getAllByRole("button", { name: /enquire now/i })).toHaveLength(5);
 
     fireEvent.click(screen.getByRole("tab", { name: "All" }));
     fireEvent.click(screen.getByRole("button", { name: /show top 6/i }));
@@ -110,7 +108,7 @@ describe("MEK Industrial Storage Homepage", () => {
     render(<IndexComponent />);
 
     const palletRackingCard = screen
-      .getByRole("link", { name: "Pallet Racking System" })
+      .getByRole("link", { name: "Selective Pallet Racking" })
       .closest("article");
     expect(palletRackingCard).not.toBeNull();
 
@@ -123,7 +121,7 @@ describe("MEK Industrial Storage Homepage", () => {
     const select = within(dialog).getByLabelText(
       /storage system of interest/i,
     ) as HTMLSelectElement;
-    expect(select.value).toBe("Pallet Racking System");
+    expect(select.value).toBe("Selective Pallet Racking");
 
     // Submit empty form -> validation error
     fireEvent.click(within(dialog).getByRole("button", { name: /prepare enquiry/i }));
@@ -143,9 +141,10 @@ describe("MEK Industrial Storage Homepage", () => {
     });
     fireEvent.click(within(dialog).getByRole("button", { name: /prepare enquiry/i }));
 
-    expect(within(dialog).getByRole("status")).toHaveTextContent(/frontend-only demo/i);
+    expect(within(dialog).getByRole("status")).toHaveTextContent(/Enquiry Ready to Send/i);
+    expect(within(dialog).getByRole("status")).toHaveTextContent(/\+91 98107 31193/i);
     expect(within(dialog).getByRole("status")).toHaveTextContent("Anita Verma");
-    expect(within(dialog).getByRole("status")).toHaveTextContent("Pallet Racking System");
+    expect(within(dialog).getByRole("status")).toHaveTextContent("Selective Pallet Racking");
     expect(
       within(dialog).getByRole("link", { name: /send to info@mekengineering\.com/i }),
     ).toHaveAttribute("href", expect.stringContaining("mailto:info@mekengineering.com"));
@@ -249,14 +248,16 @@ describe("MEK Industrial Storage Homepage", () => {
     // Open Products dropdown and verify category links
     fireEvent.click(within(header).getByRole("button", { name: /toggle products menu/i }));
     const productsMenu = within(header).getByRole("menu", { name: /products submenu/i });
-    expect(within(productsMenu).getAllByRole("menuitem")).toHaveLength(23);
+    expect(within(productsMenu).getAllByRole("menuitem")).toHaveLength(16);
     expect(
-      within(productsMenu).getByRole("menuitem", { name: "Pallet Racking System" }),
+      within(productsMenu).getByRole("menuitem", { name: "Selective Pallet Racking" }),
     ).toBeInTheDocument();
     expect(
-      within(productsMenu).getByRole("menuitem", { name: "Pallet Trucks" }),
+      within(productsMenu).getByRole("menuitem", { name: "Long Span Racking" }),
     ).toBeInTheDocument();
-    expect(within(productsMenu).getByRole("menuitem", { name: "Cable Tray" })).toBeInTheDocument();
+    expect(
+      within(productsMenu).getByRole("menuitem", { name: "Worker Lockers" }),
+    ).toBeInTheDocument();
 
     // Open Services dropdown and verify direct section links
     fireEvent.click(within(header).getByRole("button", { name: /toggle services menu/i }));
@@ -293,7 +294,6 @@ describe("MEK Industrial Storage Homepage", () => {
   });
 
   it("renders the /services page with all 4 service sections", () => {
-    const ServicesComponent = ServicesRoute.options.component!;
     render(<ServicesComponent />);
 
     expect(
@@ -306,7 +306,6 @@ describe("MEK Industrial Storage Homepage", () => {
   });
 
   it("renders the /gallery page with all 24 images, category filtering, and lightbox", () => {
-    const GalleryComponent = GalleryRoute.options.component!;
     render(<GalleryComponent />);
 
     expect(screen.getByRole("heading", { name: "Project & Product Gallery" })).toBeInTheDocument();
@@ -331,7 +330,6 @@ describe("MEK Industrial Storage Homepage", () => {
   });
 
   it("renders the /about page with banner, quality/infrastructure cards, and testimonials", () => {
-    const AboutComponent = AboutRoute.options.component!;
     render(<AboutComponent />);
 
     expect(screen.getByRole("heading", { name: "About Us" })).toBeInTheDocument();
@@ -352,25 +350,26 @@ describe("MEK Industrial Storage Homepage", () => {
     expect(within(dialog).getByText(/22DQJL39/i)).toBeInTheDocument();
   });
 
-  it("renders the /products page with all 23 categories, group filters, and search", () => {
-    const ProductsComponent = ProductsRoute.options.component!;
+  it("renders the /products page with all 16 categories, group filters, and search", () => {
     render(<ProductsComponent />);
 
     expect(
       screen.getByRole("heading", { name: /Industrial Storage & Material Handling Catalog/i }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Showing 23 of 23 categories/i)).toBeInTheDocument();
+    expect(screen.getByText(/Showing 16 of 16 categories/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: /Material Handling & Cranes/i }));
-    expect(screen.getByText(/Showing 3 of 23 categories/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /Bins, Pallets, Lockers & Cable Trays/i }));
+    expect(screen.getByText(/Showing 4 of 16 categories/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: /All/i }));
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Cable" } });
-    expect(screen.getByText(/Showing 2 of 23 categories/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /^All/i }));
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Long Span Racking" } });
+    expect(screen.getByText(/Showing 1 of 16 categories/i)).toBeInTheDocument();
+    expect(screen.getByText("Heavy Duty Racking")).toBeInTheDocument();
+    expect(screen.getByText("Medium Duty Rack")).toBeInTheDocument();
+    expect(screen.getByText("Light Duty Rack")).toBeInTheDocument();
   });
 
   it("renders the /contact page with contact cards, GMB map, share link, and enquiry form", () => {
-    const ContactComponent = ContactRoute.options.component!;
     render(<ContactComponent />);
 
     expect(
@@ -388,16 +387,28 @@ describe("MEK Industrial Storage Homepage", () => {
     ).toBeInTheDocument();
   });
 
-  it("exposes route head metadata without og:image", async () => {
-    const headResult = await Route.options.head?.({} as never);
-    const meta = headResult?.meta ?? [];
+  it("renders the /blog page with all 3 blog posts, topic filters, and article reader modal", () => {
+    render(<BlogComponent />);
+
     expect(
-      meta.some((m) =>
-        Boolean(m && "title" in m && m.title?.includes("MEK Structural Engineering")),
-      ),
-    ).toBe(true);
-    expect(meta.some((m) => Boolean(m && "property" in m && m.property === "og:image"))).toBe(
-      false,
-    );
+      screen.getByRole("heading", { name: /Storage & Warehousing Blog/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Showing 3 of 3 articles/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Racking Systems" }));
+    expect(screen.getByText(/Showing 1 of 3 articles/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("tab", { name: "All" }));
+    const readButtons = screen.getAllByRole("button", { name: /read full article/i });
+    expect(readButtons).toHaveLength(3);
+
+    fireEvent.click(readButtons[0]!);
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByText(/Key Takeaways/i)).toBeInTheDocument();
+  });
+
+  it("sets document title on homepage mount", () => {
+    render(<IndexComponent />);
+    expect(document.title).toContain("MEK Structural Engineering");
   });
 });

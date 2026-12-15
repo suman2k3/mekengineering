@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight, ChevronsRight, Layers, PackageCheck, Search } from "lucide-react";
 
 import { EnquiryModal } from "@/components/industrial/EnquiryModal";
@@ -14,30 +14,10 @@ import {
   type CategoryGroup,
 } from "@/data/product-categories";
 
-export const Route = createFileRoute("/products/")({
-  head: () => ({
-    meta: [
-      { title: "Products & Categories — MEK Structural Engineering Pvt. Ltd." },
-      {
-        name: "description",
-        content:
-          "Explore 23 industrial storage and material handling categories by MEK Structural Engineering: Pallet Racking, Slotted Angle Racks, Mezzanine Floors, Mobile Compactors, Cranes, and more.",
-      },
-      {
-        property: "og:title",
-        content: "Products & Categories — MEK Structural Engineering Pvt. Ltd.",
-      },
-      {
-        property: "og:description",
-        content:
-          "Explore 23 industrial storage and material handling categories by MEK Structural Engineering: Pallet Racking, Slotted Angle Racks, Mezzanine Floors, Mobile Compactors, Cranes, and more.",
-      },
-    ],
-  }),
-  component: ProductsPage,
-});
-
-function ProductsPage() {
+export default function ProductsPage() {
+  useEffect(() => {
+    document.title = "Products & Categories — MEK Structural Engineering Pvt. Ltd.";
+  }, []);
   const [activeGroup, setActiveGroup] = useState<CategoryGroup>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [enquiryOpen, setEnquiryOpen] = useState(false);
@@ -99,10 +79,11 @@ function ProductsPage() {
             </nav>
 
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-              <div className="max-w-2xl space-y-4 rounded-2xl border border-white/70 bg-white/85 p-6 shadow-sm backdrop-blur-md sm:p-8">
+              <div className="max-w-2xl space-y-4 rounded-2xl border border-white/50 bg-white/50 p-6 shadow-sm backdrop-blur-sm sm:p-8">
                 <Badge className="border-primary/25 bg-primary/10 text-primary hover:bg-primary/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
                   <PackageCheck className="mr-1.5 h-3.5 w-3.5" />
-                  23 Product Categories &bull; Mild &amp; Stainless Steel
+                  {PRODUCT_CATEGORIES_CATALOG.length} Product Categories &bull; Mild &amp; Stainless
+                  Steel
                 </Badge>
                 <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
                   Industrial Storage &amp; Material Handling Catalog
@@ -206,8 +187,7 @@ function ProductsPage() {
                     className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xs transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-md"
                   >
                     <Link
-                      to="/products/$slug"
-                      params={{ slug: category.slug }}
+                      to={`/products/${category.slug}`}
                       className="relative aspect-[16/10] overflow-hidden bg-muted"
                     >
                       <img
@@ -229,8 +209,7 @@ function ProductsPage() {
                     <div className="flex flex-1 flex-col p-5">
                       <div>
                         <Link
-                          to="/products/$slug"
-                          params={{ slug: category.slug }}
+                          to={`/products/${category.slug}`}
                           className="font-display text-xl font-bold text-foreground transition-colors hover:text-accent"
                         >
                           {category.name}
@@ -257,7 +236,7 @@ function ProductsPage() {
 
                       <div className="mt-4 flex items-center gap-2 border-t border-border pt-4">
                         <Button asChild variant="outline" className="flex-1 font-semibold">
-                          <Link to="/products/$slug" params={{ slug: category.slug }}>
+                          <Link to={`/products/${category.slug}`}>
                             Explore Category
                             <ArrowRight className="h-4 w-4" />
                           </Link>

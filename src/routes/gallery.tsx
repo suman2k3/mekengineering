@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowRight, Camera, ChevronLeft, ChevronRight, ChevronsRight, ZoomIn } from "lucide-react";
 
 import { EnquiryModal } from "@/components/industrial/EnquiryModal";
@@ -14,29 +14,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-
-export const Route = createFileRoute("/gallery")({
-  head: () => ({
-    meta: [
-      { title: "Gallery — MEK Structural Engineering Pvt. Ltd." },
-      {
-        name: "description",
-        content:
-          "Explore MEK Structural Engineering warehouse racking installations, slotted angle systems, die mould racks, mezzanine floors, mobile compactors, and 3D CAD layouts.",
-      },
-      {
-        property: "og:title",
-        content: "Gallery — MEK Structural Engineering Pvt. Ltd.",
-      },
-      {
-        property: "og:description",
-        content:
-          "Explore MEK Structural Engineering warehouse racking installations, slotted angle systems, die mould racks, mezzanine floors, mobile compactors, and 3D CAD layouts.",
-      },
-    ],
-  }),
-  component: GalleryPage,
-});
 
 type GalleryCategory =
   "All" | "Warehouse Installations" | "3D CAD & Engineering" | "Cabinets, Lockers & Tooling";
@@ -256,7 +233,10 @@ const GALLERY_ITEMS: GalleryItem[] = [
   },
 ];
 
-function GalleryPage() {
+export default function GalleryPage() {
+  useEffect(() => {
+    document.title = "Gallery — MEK Structural Engineering Pvt. Ltd.";
+  }, []);
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>("All");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
@@ -312,7 +292,7 @@ function GalleryPage() {
             </nav>
 
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-              <div className="max-w-2xl space-y-4 rounded-2xl border border-white/70 bg-white/85 p-6 shadow-sm backdrop-blur-md sm:p-8">
+              <div className="max-w-2xl space-y-4 rounded-2xl border border-white/50 bg-white/50 p-6 shadow-sm backdrop-blur-sm sm:p-8">
                 <Badge className="border-primary/25 bg-primary/10 text-primary hover:bg-primary/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
                   <Camera className="mr-1.5 h-3.5 w-3.5" />
                   Installations &amp; 3D CAD Engineering
@@ -326,7 +306,7 @@ function GalleryPage() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-6 rounded-2xl border border-white/70 bg-white/85 px-6 py-4 shadow-sm backdrop-blur-md">
+              <div className="flex items-center gap-6 rounded-2xl border border-white/50 bg-white/50 px-6 py-4 shadow-sm backdrop-blur-sm">
                 <div>
                   <div className="font-display text-3xl font-extrabold text-primary">
                     {GALLERY_ITEMS.length}

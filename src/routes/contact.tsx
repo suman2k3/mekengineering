@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { ChevronsRight, ExternalLink } from "lucide-react";
 
 import { ContactInfoCards } from "@/components/industrial/ContactInfoCards";
@@ -10,30 +10,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CONTACT_RECIPIENT_EMAIL, GMB_SHARE_URL } from "@/data/industrial-storage";
 
-export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact Us — MEK Structural Engineering Pvt. Ltd." },
-      {
-        name: "description",
-        content:
-          "Contact MEK Structural Engineering Pvt. Ltd. — Manufacturing Unit in Ghaziabad, Google Business Profile map, phone numbers, and enquiry form.",
-      },
-      {
-        property: "og:title",
-        content: "Contact Us — MEK Structural Engineering Pvt. Ltd.",
-      },
-      {
-        property: "og:description",
-        content:
-          "Contact MEK Structural Engineering Pvt. Ltd. — Manufacturing Unit in Ghaziabad, Google Business Profile map, phone numbers, and enquiry form.",
-      },
-    ],
-  }),
-  component: ContactPage,
-});
-
-function ContactPage() {
+export default function ContactPage() {
+  useEffect(() => {
+    document.title = "Contact Us — MEK Structural Engineering Pvt. Ltd.";
+  }, []);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<string | undefined>(undefined);
 
@@ -69,7 +49,7 @@ function ContactPage() {
               <span className="font-semibold text-slate-950">Contact Us</span>
             </nav>
 
-            <div className="max-w-2xl space-y-4 rounded-2xl border border-white/70 bg-white/85 p-6 shadow-sm backdrop-blur-md sm:p-8">
+            <div className="max-w-2xl space-y-4 rounded-2xl border border-white/50 bg-white/50 p-6 shadow-sm backdrop-blur-sm sm:p-8">
               <Badge className="border-primary/25 bg-primary/10 text-primary hover:bg-primary/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
                 Manufacturing Unit &amp; Enquiry Desk
               </Badge>

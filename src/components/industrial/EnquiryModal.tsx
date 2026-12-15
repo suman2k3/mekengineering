@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Check, Copy, Info, Mail, RotateCcw } from "lucide-react";
+import { Check, Copy, Info, Mail, MessageCircle, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -30,13 +30,29 @@ interface EnquiryFormProps {
   onSuccessClose?: () => void;
 }
 
+const WHATSAPP_NUMBER = "919810731193";
+
+function buildEnquirySummary(data: EnquiryFormValues) {
+  return [
+    `Industrial Storage Enquiry`,
+    `Name: ${data.fullName}`,
+    `Email: ${data.email}`,
+    `Phone: ${data.phone}`,
+    data.company ? `Company: ${data.company}` : null,
+    `System: ${data.product}`,
+    data.requirements ? `Requirements: ${data.requirements}` : null,
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
 export function EnquiryForm({ defaultProduct = "", idPrefix, onSuccessClose }: EnquiryFormProps) {
   const [values, setValues] = useState<EnquiryFormValues>({
     fullName: "",
     email: "",
     phone: "",
     company: "",
-    product: defaultProduct || PRODUCT_CATEGORIES_CATALOG[0]?.name || "Pallet Racking System",
+    product: defaultProduct || PRODUCT_CATEGORIES_CATALOG[0]?.name || "Selective Pallet Racking",
     requirements: "",
   });
   const [error, setError] = useState<string | null>(null);
@@ -67,30 +83,27 @@ export function EnquiryForm({ defaultProduct = "", idPrefix, onSuccessClose }: E
       return;
     }
 
-    setError(null);
-    setSubmitted({
+    const cleanedValues: EnquiryFormValues = {
       ...values,
       fullName: trimmedName,
       email: trimmedEmail,
       phone: trimmedPhone,
       company: values.company.trim(),
       requirements: values.requirements.trim(),
-    });
+    };
+
+    setError(null);
+    setSubmitted(cleanedValues);
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      buildEnquirySummary(cleanedValues),
+    )}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
 
   const handleCopySummary = async () => {
     if (!submitted) return;
-    const summary = [
-      `Industrial Storage Enquiry`,
-      `Name: ${submitted.fullName}`,
-      `Email: ${submitted.email}`,
-      `Phone: ${submitted.phone}`,
-      submitted.company ? `Company: ${submitted.company}` : null,
-      `System: ${submitted.product}`,
-      submitted.requirements ? `Requirements: ${submitted.requirements}` : null,
-    ]
-      .filter(Boolean)
-      .join("\n");
+    const summary = buildEnquirySummary(submitted);
 
     try {
       await navigator.clipboard.writeText(summary);
@@ -115,21 +128,12 @@ export function EnquiryForm({ defaultProduct = "", idPrefix, onSuccessClose }: E
   };
 
   if (submitted) {
+    const summary = buildEnquirySummary(submitted);
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`;
     const mailtoSubject = encodeURIComponent(
       `Storage Enquiry: ${submitted.product} — ${submitted.fullName}`,
     );
-    const mailtoBody = encodeURIComponent(
-      [
-        `Name: ${submitted.fullName}`,
-        `Email: ${submitted.email}`,
-        `Phone: ${submitted.phone}`,
-        submitted.company ? `Company: ${submitted.company}` : null,
-        `System: ${submitted.product}`,
-        submitted.requirements ? `Requirements: ${submitted.requirements}` : null,
-      ]
-        .filter(Boolean)
-        .join("\n"),
-    );
+    const mailtoBody = encodeURIComponent(summary);
 
     return (
       <div className="space-y-4 rounded-lg border border-border bg-secondary/50 p-5" role="status">
@@ -139,12 +143,12 @@ export function EnquiryForm({ defaultProduct = "", idPrefix, onSuccessClose }: E
           </span>
           <div className="space-y-1">
             <h4 className="font-display text-base font-bold text-foreground">
-              Enquiry Prepared (Frontend Preview Only)
+              Enquiry Ready to Send
             </h4>
             <p className="text-sm text-muted-foreground">
-              This is a frontend-only demo—no server email was sent automatically. Configured
-              recipient: <strong className="text-foreground">{CONTACT_RECIPIENT_EMAIL}</strong>. You
-              can open your email app below or copy the summary.
+              Your enquiry details are ready. Send directly via WhatsApp (+91 98107 31193), open
+              your email app (<strong className="text-foreground">{CONTACT_RECIPIENT_EMAIL}</strong>
+              ), or copy the summary below.
             </p>
           </div>
         </div>
@@ -181,6 +185,12 @@ export function EnquiryForm({ defaultProduct = "", idPrefix, onSuccessClose }: E
         </dl>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <Button asChild size="sm" className="bg-emerald-600 text-white hover:bg-emerald-700">
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="h-4 w-4" />
+              Send via WhatsApp (+91 98107 31193)
+            </a>
+          </Button>
           <Button asChild size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90">
             <a
               href={`mailto:${CONTACT_RECIPIENT_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`}
@@ -343,8 +353,8 @@ export function EnquiryModal({ open, onOpenChange, selectedProduct }: EnquiryMod
             Request Engineering Quote
           </DialogTitle>
           <DialogDescription>
-            Share your warehouse dimensions and pallet load requirements. This preview validates and
-            formats your enquiry locally without sending data to a backend.
+            Share your warehouse dimensions and pallet load requirements. Our engineering team will
+            respond promptly.
           </DialogDescription>
         </DialogHeader>
         <EnquiryForm

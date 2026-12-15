@@ -1,58 +1,59 @@
-import { QueryClient } from "@tanstack/react-query";
-import { createRouter, rootRouteId } from "@tanstack/react-router";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 
-import { routeTree } from "@/routeTree.gen";
+import { AppRoutes } from "@/App";
 
-// Match routes without running loaders or rendering: loaders may need a server or
-// network the test run lacks, and jsdom never loads the stylesheets React waits on.
+function renderAtRoute(path: string) {
+  const queryClient = new QueryClient();
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={[path]}>
+        <AppRoutes />
+      </MemoryRouter>
+    </QueryClientProvider>,
+  );
+}
+
 describe("App routing", () => {
-  it("matches a page for / instead of falling back to not found", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-
-    const matches = router.matchRoutes("/");
-
-    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  it("renders a page for / instead of falling back to not found", () => {
+    renderAtRoute("/");
+    expect(screen.queryByText(/Page not found/i)).not.toBeInTheDocument();
   });
 
-  it("matches a page for /about instead of falling back to not found", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-
-    const matches = router.matchRoutes("/about");
-
-    expect(matches.at(-1)?.routeId).toBe("/about");
+  it("renders a page for /about instead of falling back to not found", () => {
+    renderAtRoute("/about");
+    expect(screen.queryByText(/Page not found/i)).not.toBeInTheDocument();
   });
 
-  it("matches a page for /gallery instead of falling back to not found", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-
-    const matches = router.matchRoutes("/gallery");
-
-    expect(matches.at(-1)?.routeId).toBe("/gallery");
+  it("renders a page for /gallery instead of falling back to not found", () => {
+    renderAtRoute("/gallery");
+    expect(screen.queryByText(/Page not found/i)).not.toBeInTheDocument();
   });
 
-  it("matches a page for /services instead of falling back to not found", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-
-    const matches = router.matchRoutes("/services");
-
-    expect(matches.at(-1)?.routeId).toBe("/services");
+  it("renders a page for /services instead of falling back to not found", () => {
+    renderAtRoute("/services");
+    expect(screen.queryByText(/Page not found/i)).not.toBeInTheDocument();
   });
 
-  it("matches a page for /contact instead of falling back to not found", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-
-    const matches = router.matchRoutes("/contact");
-
-    expect(matches.at(-1)?.routeId).toBe("/contact");
+  it("renders a page for /contact instead of falling back to not found", () => {
+    renderAtRoute("/contact");
+    expect(screen.queryByText(/Page not found/i)).not.toBeInTheDocument();
   });
 
-  it("matches /products and /products/pallet-racking-system", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+  it("renders /blog instead of falling back to not found", () => {
+    renderAtRoute("/blog");
+    expect(screen.queryByText(/Page not found/i)).not.toBeInTheDocument();
+  });
 
-    expect(router.matchRoutes("/products").at(-1)?.routeId).toBe("/products/");
-    expect(router.matchRoutes("/products/pallet-racking-system").at(-1)?.routeId).toBe(
-      "/products/$slug",
-    );
+  it("renders /products and /products/selective-pallet-racking", () => {
+    const { unmount } = renderAtRoute("/products");
+    expect(screen.queryByText(/Page not found/i)).not.toBeInTheDocument();
+    unmount();
+
+    renderAtRoute("/products/selective-pallet-racking");
+    expect(screen.queryByText(/Product category not found/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Selective Pallet Racking/i })).toBeInTheDocument();
   });
 });
