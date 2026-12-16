@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronsRight, Layers, PackageCheck, Search } from "lucide-react";
+import { ArrowRight, ChevronsRight, Download, Layers, PackageCheck, Search } from "lucide-react";
 
 import { EnquiryModal } from "@/components/industrial/EnquiryModal";
 import { SiteFooter } from "@/components/industrial/SiteFooter";
@@ -111,6 +111,16 @@ export default function ProductsPage() {
                     className="h-11 border-white/20 bg-white pl-10 text-foreground shadow-md placeholder:text-muted-foreground"
                   />
                 </div>
+                <Button
+                  asChild
+                  size="lg"
+                  className="mt-3 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold shadow-md"
+                >
+                  <a href="/brochures/mek-product-catalogue.pdf" download="MEK-Product-Catalogue.pdf">
+                    <Download className="h-4 w-4" />
+                    Download Catalogue (PDF)
+                  </a>
+                </Button>
               </div>
             </div>
           </div>

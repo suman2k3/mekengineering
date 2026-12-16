@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, CheckCircle2, ChevronsRight, Layers } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronsRight, Download, Layers } from "lucide-react";
 
 import { EnquiryModal } from "@/components/industrial/EnquiryModal";
 import { SiteFooter } from "@/components/industrial/SiteFooter";
@@ -138,6 +138,19 @@ export default function ProductCategoryDetailPage() {
                       <ArrowLeft className="h-4 w-4" />
                       All Categories
                     </Link>
+                  </Button>
+                  <Button
+                    asChild
+                    size="lg"
+                    className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
+                  >
+                    <a
+                      href="/brochures/mek-product-catalogue.pdf"
+                      download="MEK-Product-Catalogue.pdf"
+                    >
+                      <Download className="h-4 w-4" />
+                      Download Catalogue (PDF)
+                    </a>
                   </Button>
                 </div>
               </div>

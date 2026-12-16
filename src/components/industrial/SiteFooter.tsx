@@ -21,7 +21,6 @@ export function SiteFooter({ onOpenEnquiry }: SiteFooterProps) {
             <MekLogo
               className="h-9 w-auto"
               showSubtitle
-              onDark
               subtitleClassName="text-primary-foreground/65"
             />
             <p className="text-sm leading-relaxed text-primary-foreground/75">
