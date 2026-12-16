@@ -47,13 +47,15 @@ describe("App routing", () => {
     expect(screen.queryByText(/Page not found/i)).not.toBeInTheDocument();
   });
 
-  it("renders /products and /products/selective-pallet-racking", () => {
+  it("renders /products and /products/selective-pallet-racking", async () => {
     const { unmount } = renderAtRoute("/products");
     expect(screen.queryByText(/Page not found/i)).not.toBeInTheDocument();
     unmount();
 
     renderAtRoute("/products/selective-pallet-racking");
     expect(screen.queryByText(/Product category not found/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /Selective Pallet Racking/i })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: /Selective Pallet Racking/i }),
+    ).toBeInTheDocument();
   });
 });

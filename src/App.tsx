@@ -1,15 +1,16 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Link, Route, Routes, useLocation } from "react-router-dom";
 
-import AboutPage from "@/routes/about";
-import BlogPage from "@/routes/blog";
-import ContactPage from "@/routes/contact";
-import GalleryPage from "@/routes/gallery";
 import HomePage from "@/routes/index";
-import ProductCategoryDetailPage from "@/routes/products/$slug";
-import ProductsPage from "@/routes/products/index";
-import ServicesPage from "@/routes/services";
+
+const AboutPage = lazy(() => import("@/routes/about"));
+const BlogPage = lazy(() => import("@/routes/blog"));
+const ContactPage = lazy(() => import("@/routes/contact"));
+const GalleryPage = lazy(() => import("@/routes/gallery"));
+const ProductCategoryDetailPage = lazy(() => import("@/routes/products/$slug"));
+const ProductsPage = lazy(() => import("@/routes/products/index"));
+const ServicesPage = lazy(() => import("@/routes/services"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -62,17 +63,25 @@ export function AppRoutes() {
   return (
     <>
       <ScrollManager />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/services" element={<ServicesPage />} />
-        <Route path="/gallery" element={<GalleryPage />} />
-        <Route path="/blog" element={<BlogPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/products" element={<ProductsPage />} />
-        <Route path="/products/:slug" element={<ProductCategoryDetailPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+      <Suspense
+        fallback={
+          <div className="flex min-h-screen items-center justify-center bg-background">
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+          </div>
+        }
+      >
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/products/:slug" element={<ProductCategoryDetailPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
     </>
   );
 }
