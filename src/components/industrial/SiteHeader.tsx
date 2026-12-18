@@ -64,7 +64,7 @@ export function SiteHeader({ onOpenEnquiry }: SiteHeaderProps) {
           <div className="flex items-center gap-5 text-primary-foreground/85">
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="h-3.5 w-3.5 text-sky-300" />
-              Established 1966 &bull; Where Quality Is Commitment
+              Where Quality Is Commitment
             </span>
             <span className="text-primary-foreground/40">|</span>
             <span>info@mekengineering.com</span>

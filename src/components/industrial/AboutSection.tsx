@@ -31,13 +31,13 @@ export function AboutSection({ onOpenEnquiry }: AboutSectionProps) {
 
             <div className="space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
               <p>
-                The Company MEK Structural Engineering Pvt. Ltd. established in 1966 has emerged as
+                The Company MEK Structural Engineering Pvt. Ltd. has emerged as
                 one of the renowned brands in storage racks manufacturing, supplying, and exporting
-                multiple storage systems and Material Handling Equipment. We offer premium quality
+                multiple industrial storage systems. We offer premium quality
                 storage system products ranging from Pallet rack system, Slotted Angle Mezzanine
                 Floor, and Mobile Compactors Storage Systems. These are designed and developed by
                 highly skillful and experienced workers using best-grade quality raw materials such
-                as mild steel and stainless steel, procured from reliable vendors nationwide. As a
+                as mild steel (MS), procured from reliable vendors nationwide. As a
                 leading Warehouse Racking Manufacturers, we use technically advanced machines like
                 CNC Bending Machine, CNC Shearing Machine, and Power Press.
               </p>
@@ -80,19 +80,19 @@ export function AboutSection({ onOpenEnquiry }: AboutSectionProps) {
                 className="aspect-[16/9] w-full object-cover"
               />
               <span className="absolute bottom-3 left-3 rounded-md bg-primary/90 px-3 py-1 text-xs font-semibold text-primary-foreground backdrop-blur-xs">
-                Est. 1966 &bull; Warehouse Racking Systems
+                Warehouse Racking Systems
               </span>
             </div>
 
             <div className="relative overflow-hidden rounded-xl border border-border bg-muted shadow-sm">
               <img
                 src="/images/about-material-handling.jpg"
-                alt="Industrial material handling facility with forklifts and heavy-duty racking"
+                alt="Industrial warehouse storage facility with forklifts and heavy-duty racking"
                 loading="lazy"
                 className="aspect-[16/9] w-full object-cover"
               />
               <span className="absolute bottom-3 left-3 rounded-md bg-primary/90 px-3 py-1 text-xs font-semibold text-primary-foreground backdrop-blur-xs">
-                Material Handling &amp; Custom Storage Solutions
+                Custom Industrial Storage Solutions
               </span>
             </div>
           </div>

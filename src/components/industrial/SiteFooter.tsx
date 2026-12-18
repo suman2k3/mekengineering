@@ -15,24 +15,24 @@ export function SiteFooter({ onOpenEnquiry }: SiteFooterProps) {
   return (
     <footer className="border-t border-border bg-primary text-primary-foreground">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 lg:grid-cols-[1.25fr_0.95fr_0.9fr_1.15fr]">
           {/* Brand column */}
-          <div className="space-y-4">
+          <div className="flex flex-col items-start space-y-4">
             <MekLogo
               className="h-9 w-auto"
               showSubtitle
               subtitleClassName="text-primary-foreground/65"
             />
-            <p className="text-sm leading-relaxed text-primary-foreground/75">
-              Established in 1966, MEK Structural Engineering Pvt. Ltd. manufactures, supplies, and
-              exports heavy-duty pallet racking, mezzanine floors, mobile compactors, cable trays,
-              and material handling equipment.
+            <p className="text-justify text-sm leading-relaxed text-primary-foreground/75">
+              MEK Structural Engineering Pvt. Ltd. manufactures, supplies, and
+              exports heavy-duty pallet racking, mezzanine floors, mobile compactors, and cable
+              trays.
             </p>
             <TrustBadges onDark imgClassName="h-6 w-auto" />
           </div>
 
           {/* Storage Systems */}
-          <div>
+          <div className="lg:pt-1">
             <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/90">
               MEK Product Range
             </h3>
@@ -59,11 +59,11 @@ export function SiteFooter({ onOpenEnquiry }: SiteFooterProps) {
           </div>
 
           {/* Quick Links */}
-          <div>
+          <div className="lg:pt-1">
             <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/90">
               Navigation
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-primary-foreground/75">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-primary-foreground/75 lg:grid-cols-1">
               <li>
                 <Link to="/" className="transition-colors hover:text-sky-200">
                   Home
@@ -108,7 +108,7 @@ export function SiteFooter({ onOpenEnquiry }: SiteFooterProps) {
           </div>
 
           {/* Contact Info from MEK Brochure */}
-          <div>
+          <div className="lg:pt-1">
             <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-primary-foreground/90">
               Factory &amp; Contact
             </h3>
@@ -141,7 +141,7 @@ export function SiteFooter({ onOpenEnquiry }: SiteFooterProps) {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-primary-foreground/60 sm:flex-row">
           <p>&copy; {currentYear} MEK Structural Engineering Pvt. Ltd. All rights reserved.</p>
-          <p>Where Quality Is Commitment &bull; Est. 1966</p>
+          <p>Where Quality Is Commitment</p>
         </div>
       </div>
     </footer>

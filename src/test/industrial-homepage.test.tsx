@@ -165,7 +165,7 @@ describe("MEK Industrial Storage Homepage", () => {
     expect(source).toHaveAttribute("type", "video/mp4");
   });
 
-  it("renders the Our Clients sliding marquee with all 15 client logos", () => {
+  it("renders the Our Clients sliding marquee with the full client roster", () => {
     render(<IndexComponent />);
 
     const clientsSection = screen.getByRole("region", { name: "Our Clients" });
@@ -176,21 +176,30 @@ describe("MEK Industrial Storage Homepage", () => {
     ).toBeInTheDocument();
 
     const expectedClients = [
-      "Hindustan Unilever",
-      "Flipkart",
-      "Apollo",
-      "Mother Dairy",
-      "Asian Paints",
       "Maruti Suzuki",
-      "Tata Motors",
-      "Legrand",
-      "Yokohama",
-      "Sleepwell",
-      "Nerolac",
-      "Defence",
-      "Honda",
       "Mahindra",
-      "Walmart",
+      "Mitsubishi",
+      "Honda",
+      "Tata Motors",
+      "Yokohama",
+      "JCB",
+      "Daikin",
+      "Blue Star",
+      "Legrand",
+      "Panasonic",
+      "Haldiram's",
+      "Bikanervala",
+      "Larsen & Toubro",
+      "IFFCO",
+      "Fabindia",
+      "Voltas",
+      "Tata Projects",
+      "CPWD",
+      "Indian Air Force",
+      "GAIL",
+      "DRDO",
+      "IndianOil",
+      "Engineers India Limited",
     ];
     for (const clientName of expectedClients) {
       expect(within(clientsSection).getAllByAltText(clientName).length).toBeGreaterThanOrEqual(1);
@@ -206,14 +215,14 @@ describe("MEK Industrial Storage Homepage", () => {
     expect(within(aboutSection).getByText("Best Storage Rack Suppliers")).toBeInTheDocument();
     expect(
       within(aboutSection).getByText(
-        /established in 1966 has emerged as one of the renowned brands/i,
+        /MEK Structural Engineering Pvt\. Ltd\. has emerged as one of the renowned brands/i,
       ),
     ).toBeInTheDocument();
     expect(
       within(aboutSection).getByAltText(/High-bay industrial warehouse pallet racking aisle/i),
     ).toHaveAttribute("src", "/images/about-warehouse-racks.jpg");
     expect(
-      within(aboutSection).getByAltText(/Industrial material handling facility with forklifts/i),
+      within(aboutSection).getByAltText(/Industrial warehouse storage facility with forklifts/i),
     ).toHaveAttribute("src", "/images/about-material-handling.jpg");
   });
 
@@ -354,7 +363,7 @@ describe("MEK Industrial Storage Homepage", () => {
     render(<ProductsComponent />);
 
     expect(
-      screen.getByRole("heading", { name: /Industrial Storage & Material Handling Catalog/i }),
+      screen.getByRole("heading", { name: /Industrial Storage & Racking Catalog/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Showing 16 of 16 categories/i)).toBeInTheDocument();
 

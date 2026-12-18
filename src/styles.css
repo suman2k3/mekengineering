@@ -183,18 +183,35 @@
   }
 }
 
+@keyframes client-marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
 .animate-client-marquee {
   display: flex;
   width: max-content;
-  animation: client-marquee 40s linear infinite;
+  animation: client-marquee 95s linear infinite;
 }
 
-.animate-client-marquee:hover {
+.animate-client-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: client-marquee-reverse 95s linear infinite;
+}
+
+.animate-client-marquee:hover,
+.animate-client-marquee-reverse:hover {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-client-marquee {
+  .animate-client-marquee,
+  .animate-client-marquee-reverse {
     animation: none;
   }
 }

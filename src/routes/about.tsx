@@ -34,7 +34,7 @@ const MANUFACTURING_STEPS = [
     step: "01",
     title: "Grade-A Raw Material Sourcing",
     description:
-      "Every rack and mezzanine begins with top-grade mild steel and stainless steel procured from reliable vendors nationwide.",
+      "Every rack and mezzanine begins with top-grade mild steel (MS) procured from reliable vendors nationwide.",
     icon: Layers,
   },
   {
@@ -159,14 +159,14 @@ export default function AboutPage() {
 
             <div className="max-w-2xl space-y-5 rounded-2xl border border-white/50 bg-white/50 p-6 shadow-sm backdrop-blur-sm sm:p-8">
               <Badge className="border-primary/25 bg-primary/10 text-primary hover:bg-primary/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
-                Est. 1966 &bull; Best Storage Rack Suppliers
+                Best Storage Rack Suppliers
               </Badge>
               <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
                 About Us
               </h1>
               <p className="text-base leading-relaxed text-slate-800 sm:text-lg">
                 Nearly six decades of engineering precision in storage racks, slotted angle
-                mezzanine floors, mobile compactors, and material handling equipment—built on our
+                mezzanine floors, mobile compactors, and cable trays—built on our
                 core promise: <em>Where Quality Is Commitment</em>.
               </p>
             </div>
@@ -189,15 +189,15 @@ export default function AboutPage() {
 
                 <div className="space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
                   <p>
-                    The Company MEK Structural Engineering Pvt. Ltd. established in 1966 has emerged
+                    The Company MEK Structural Engineering Pvt. Ltd. has emerged
                     as one of the renowned brands in manufacturing, supplying and exporting multiple
-                    storage system and Material Handling Equipments. We offer premium quality
+                    industrial storage systems. We offer premium quality
                     storage system products ranging from Pallet Racking System, Slotted Angle
                     Mezzanine Floor, and Mobile Compactors Storage System.
                   </p>
                   <p>
                     These are designed and developed by highly skilful and experienced workers using
-                    best grade quality raw material such as mild steel and stainless steel, procured
+                    best grade quality raw material such as mild steel (MS), procured
                     from reliable vendors across the country. We make use of technically advanced
                     machines like CNC Bending Machine, CNC Shearing Machine and Power Press.
                   </p>
@@ -227,7 +227,7 @@ export default function AboutPage() {
                   <div className="overflow-hidden rounded-xl border border-border bg-white p-4">
                     <img
                       src="/images/about-page-rack.jpg"
-                      alt="MEK heavy-duty pallet rack with storage bins and material handling stacker"
+                      alt="MEK heavy-duty pallet rack with storage bins and warehouse stacker"
                       className="mx-auto aspect-[4/3] w-full object-contain"
                     />
                   </div>
@@ -304,7 +304,7 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <div className="mt-6 border-t border-border pt-4 text-xs font-semibold uppercase tracking-wider text-accent">
-                  Tested Mild &amp; Stainless Steel Grade
+                  Tested Mild Steel (MS) Grade
                 </div>
               </div>
 
@@ -338,7 +338,7 @@ export default function AboutPage() {
                   Tailored Storage Solutions Across 14+ Sectors
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  Our storage racks and material handling equipment are specially designed as per
+                  Our storage racks and industrial systems are specially designed as per
                   client requirements for:
                 </p>
               </div>

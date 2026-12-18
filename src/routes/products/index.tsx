@@ -86,12 +86,12 @@ export default function ProductsPage() {
                   Steel
                 </Badge>
                 <h1 className="font-display text-4xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
-                  Industrial Storage &amp; Material Handling Catalog
+                  Industrial Storage &amp; Racking Catalog
                 </h1>
                 <p className="text-base leading-relaxed text-slate-800 sm:text-lg">
                   Browse our complete range of engineered racking systems, mezzanines, compactors,
-                  material handling equipment, lockers, and cable trays—crafted to client
-                  specifications since 1966.
+                  industrial lockers, metal pallets, and cable trays—crafted to client
+                  specifications.
                 </p>
               </div>
 

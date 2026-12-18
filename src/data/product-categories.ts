@@ -227,7 +227,7 @@ export const PRODUCT_CATEGORIES_CATALOG: ProductCategoryItem[] = [
     imageUrl: "/images/products/mezzanine-1.jpg",
     bannerImageUrl: "/images/products/mezzanine-banner.jpg",
     overview: [
-      "Mezzanine Floor System is a quick-to-install modular interlocking system aimed at achieving additional space for storage or office in a cost-effective way. This system can expand the storage area without the need for any additional material handling equipment.",
+      "Mezzanine Floor System is a quick-to-install modular interlocking system aimed at achieving additional space for storage or office in a cost-effective way. This system can expand the storage area without expanding your building footprint.",
     ],
     advantages: [
       "This solution takes a standard load up to 1000kg/m2.",
@@ -415,7 +415,7 @@ export const PRODUCT_CATEGORIES_CATALOG: ProductCategoryItem[] = [
     advantages: [
       "Perforated and ladder designs maximize airflow to prevent cable overheating and derating.",
       "Keeps factory floors clear of tangled wiring, improving workplace safety and maintenance access.",
-      "High structural rigidity over long spans in GI, powder-coated, and SS finishes.",
+      "High structural rigidity over long spans in GI, powder-coated, and MS finishes.",
       "Complete accessory range (elbows, tees, risers, couplers) for fast site installation.",
     ],
     galleryImages: [

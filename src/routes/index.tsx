@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
+  Boxes,
   CheckCircle2,
   ChevronDown,
   Compass,
   Factory,
+  Headset,
   Layers,
   Ruler,
   ShieldCheck,
@@ -34,7 +36,7 @@ import {
   type CategoryGroup,
 } from "@/data/product-categories";
 
-const PILLAR_ICONS = [ShieldCheck, Factory, Compass, Wrench];
+const PILLAR_ICONS = [Ruler, Factory, Boxes, Headset];
 
 export default function Index() {
   useEffect(() => {
@@ -94,17 +96,17 @@ export default function Index() {
           <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
             <div className="max-w-3xl space-y-6">
               <Badge className="border-white/40 bg-primary/90 text-white hover:bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-wider shadow-xs">
-                Est. 1966 &bull; Where Quality Is Commitment
+                Where Quality Is Commitment
               </Badge>
 
               <h1 className="font-display text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:text-5xl lg:text-6xl">
-                Premium Industrial Storage Systems &amp; Material Handling Equipment
+                Premium Industrial Storage &amp; Racking Systems
               </h1>
 
               <p className="max-w-2xl text-base leading-relaxed text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)] sm:text-lg">
                 MEK Structural Engineering Pvt. Ltd. manufactures, supplies, and exports Pallet
                 Racks, Slotted Angle Mezzanine Floors, Mobile Compactors, Cable Trays, Goods Lifts,
-                Scissor Lifts, and Dock Levelers crafted from top-grade mild and stainless steel.
+                Cable Trays, and Worker Lockers crafted from top-grade mild steel (MS).
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -315,8 +317,8 @@ export default function Index() {
               <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
                 <div className="aspect-[16/9] overflow-hidden bg-muted">
                   <img
-                    src={ENGINEERING_MEDIA.layoutImageUrl}
-                    alt={ENGINEERING_MEDIA.layoutImageAlt}
+                    src="/images/engineering/warehouse-design-analysis.jpg"
+                    alt="Advanced Warehouse Design & Structural Analysis"
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
@@ -327,7 +329,7 @@ export default function Index() {
                     Warehouse CAD &amp; Structural Engineering
                   </div>
                   <h3 className="font-display text-2xl font-bold text-foreground">
-                    Optimized Aisle Geometry &amp; Seismic Load Modeling
+                    Advanced Warehouse Design &amp; Structural Analysis
                   </h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     We analyze pallet dimensions, reach-truck turning clearances, slab bearing
@@ -449,11 +451,15 @@ export default function Index() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="max-w-2xl space-y-3">
               <span className="text-xs font-bold uppercase tracking-widest text-accent">
-                Company Profile &bull; Est. 1966
+                Company Profile
               </span>
               <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
                 Why Choose MEK Structural Engineering
               </h2>
+              <p className="text-base text-muted-foreground">
+                Delivering intelligent storage solutions through precision engineering, quality
+                manufacturing, and dependable project support.
+              </p>
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -540,7 +546,7 @@ export default function Index() {
                     {[
                       "Warehouse clear height & total floor area",
                       "Pallet dimensions (L × W × H) & max unit weight",
-                      "Material handling equipment (reach truck / forklift)",
+                      "Warehouse equipment (reach truck / forklift)",
                       "Target number of pallet positions or shelves",
                     ].map((tip) => (
                       <li key={tip} className="flex items-start gap-2">

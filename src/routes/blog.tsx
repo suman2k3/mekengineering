@@ -85,7 +85,7 @@ export default function BlogPage() {
               </h1>
               <p className="text-base leading-relaxed text-slate-800 sm:text-lg">
                 Practical engineering articles on pallet racking selection, mezzanine space
-                optimization, and industrial warehouse safety from our team since 1966.
+                optimization, and industrial warehouse safety from our engineering team.
               </p>
             </div>
           </div>

@@ -317,7 +317,7 @@ export default function GalleryPage() {
                 </div>
                 <div className="h-10 w-px bg-white/15" />
                 <div>
-                  <div className="font-display text-3xl font-extrabold text-white">1966</div>
+                  <div className="font-display text-3xl font-extrabold text-white">ISO 9001</div>
                   <div className="text-xs font-medium uppercase tracking-wider text-primary-foreground/75">
                     Since Est.
                   </div>

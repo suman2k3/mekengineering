@@ -13,7 +13,7 @@ export const CONTACT_RECIPIENT_EMAIL = "info@mekengineering.com";
 export const GMB_SHARE_URL = "https://share.google/u7HhVcKqAE0GNOQkU";
 
 export type ProductCategory =
-  "All" | "Racking & Mezzanines" | "High-Density & Automated" | "Specialized & Material Handling";
+  "All" | "Racking & Mezzanines" | "High-Density & Automated" | "Specialized Storage";
 
 export interface StorageProduct {
   id: string;
@@ -44,96 +44,90 @@ export interface ClientItem {
 }
 
 export const OUR_CLIENTS: ClientItem[] = [
-  {
-    id: "hindustan-unilever",
-    name: "Hindustan Unilever",
-    logoUrl: "/images/clients/hindustan-unilever.svg",
-    hasWordmark: true,
-  },
-  {
-    id: "flipkart",
-    name: "Flipkart",
-    logoUrl: "/images/clients/flipkart.svg",
-    hasWordmark: true,
-  },
-  {
-    id: "apollo",
-    name: "Apollo",
-    logoUrl: "/images/clients/apollo.svg",
-    hasWordmark: true,
-  },
-  {
-    id: "mother-dairy",
-    name: "Mother Dairy",
-    logoUrl: "/images/clients/mother-dairy.svg",
-    hasWordmark: true,
-  },
-  {
-    id: "asian-paints",
-    name: "Asian Paints",
-    logoUrl: "/images/clients/asian-paints.svg",
-    hasWordmark: true,
-  },
-  {
-    id: "maruti-suzuki",
-    name: "Maruti Suzuki",
-    logoUrl: "/images/clients/maruti-suzuki.svg",
-    hasWordmark: false,
-  },
-  {
-    id: "tata-motors",
-    name: "Tata Motors",
-    logoUrl: "/images/clients/tata-motors.svg",
-    hasWordmark: false,
-  },
-  {
-    id: "legrand",
-    name: "Legrand",
-    logoUrl: "/images/clients/legrand.svg",
-    hasWordmark: true,
-  },
-  {
-    id: "yokohama",
-    name: "Yokohama",
-    logoUrl: "/images/clients/yokohama.svg",
-    hasWordmark: true,
-  },
-  {
-    id: "sleepwell",
-    name: "Sleepwell",
-    logoUrl: "/images/clients/sleepwell.svg",
-    hasWordmark: true,
-  },
-  {
-    id: "nerolac",
-    name: "Nerolac",
-    logoUrl: "/images/clients/nerolac.svg",
-    hasWordmark: true,
-  },
-  {
-    id: "defence",
-    name: "Defence",
-    logoUrl: "/images/clients/defence.svg",
-    hasWordmark: true,
-  },
-  {
-    id: "honda",
-    name: "Honda",
-    logoUrl: "/images/clients/honda.svg",
-    hasWordmark: false,
-  },
-  {
-    id: "mahindra",
-    name: "Mahindra",
-    logoUrl: "/images/clients/mahindra.svg",
-    hasWordmark: false,
-  },
-  {
-    id: "walmart",
-    name: "Walmart",
-    logoUrl: "/images/clients/walmart.svg",
-    hasWordmark: true,
-  },
+  // Sheet 1 — Automotive & Mobility
+  { id: "maruti-suzuki", name: "Maruti Suzuki", logoUrl: "/images/clients/maruti-suzuki.png", hasWordmark: true },
+  { id: "mahindra", name: "Mahindra", logoUrl: "/images/clients/mahindra.png", hasWordmark: true },
+  { id: "mitsubishi", name: "Mitsubishi", logoUrl: "/images/clients/mitsubishi.png", hasWordmark: true },
+  { id: "spinny", name: "Spinny", logoUrl: "/images/clients/spinny.png", hasWordmark: true },
+  { id: "honda", name: "Honda", logoUrl: "/images/clients/honda.png", hasWordmark: true },
+  { id: "tata-motors", name: "Tata Motors", logoUrl: "/images/clients/tata-motors.png", hasWordmark: true },
+  { id: "yokohama", name: "Yokohama", logoUrl: "/images/clients/yokohama.png", hasWordmark: true },
+  { id: "mita-india", name: "MITA India", logoUrl: "/images/clients/mita-india.png", hasWordmark: true },
+  { id: "indo-autotech", name: "Indo Autotech Limited", logoUrl: "/images/clients/indo-autotech.png", hasWordmark: true },
+  { id: "escorts", name: "Escorts", logoUrl: "/images/clients/escorts.png", hasWordmark: true },
+  { id: "jcb", name: "JCB", logoUrl: "/images/clients/jcb.png", hasWordmark: true },
+  { id: "magneti-marelli", name: "Magneti Marelli", logoUrl: "/images/clients/magneti-marelli.png", hasWordmark: true },
+  // Sheet 2 — Industrial Engineering, HVAC & Electrical
+  { id: "ingersoll-rand", name: "Ingersoll Rand", logoUrl: "/images/clients/ingersoll-rand.png", hasWordmark: true },
+  { id: "luman", name: "Luman", logoUrl: "/images/clients/luman.png", hasWordmark: true },
+  { id: "bucher-hydraulics", name: "Bucher Hydraulics", logoUrl: "/images/clients/bucher-hydraulics.png", hasWordmark: true },
+  { id: "masu", name: "MASU", logoUrl: "/images/clients/masu.png", hasWordmark: true },
+  { id: "fedders-lloyd", name: "Fedders Lloyd", logoUrl: "/images/clients/fedders-lloyd.png", hasWordmark: true },
+  { id: "hsil", name: "HSIL", logoUrl: "/images/clients/hsil.png", hasWordmark: true },
+  { id: "hil", name: "HIL", logoUrl: "/images/clients/hil.png", hasWordmark: true },
+  { id: "blue-star", name: "Blue Star", logoUrl: "/images/clients/blue-star.png", hasWordmark: true },
+  { id: "daikin", name: "Daikin", logoUrl: "/images/clients/daikin.png", hasWordmark: true },
+  { id: "legrand", name: "Legrand", logoUrl: "/images/clients/legrand.png", hasWordmark: true },
+  { id: "panasonic", name: "Panasonic", logoUrl: "/images/clients/panasonic.png", hasWordmark: true },
+  { id: "amtek", name: "Amtek", logoUrl: "/images/clients/amtek.png", hasWordmark: true },
+  // Sheet 3 — Publishing, Universities & Food Brands
+  { id: "delhi-book-store", name: "Delhi Book Store", logoUrl: "/images/clients/delhi-book-store.png", hasWordmark: true },
+  { id: "dhanpat-rai", name: "Dhanpat Rai Publishing", logoUrl: "/images/clients/dhanpat-rai.png", hasWordmark: true },
+  { id: "prakash-book-depot", name: "Prakash Book Depot", logoUrl: "/images/clients/prakash-book-depot.png", hasWordmark: true },
+  { id: "punjab-agri-university", name: "Punjab Agricultural University", logoUrl: "/images/clients/punjab-agri-university.png", hasWordmark: true },
+  { id: "viva", name: "Viva", logoUrl: "/images/clients/viva.png", hasWordmark: true },
+  { id: "parrys", name: "Parry's", logoUrl: "/images/clients/parrys.png", hasWordmark: true },
+  { id: "blue-mount", name: "Blue Mount", logoUrl: "/images/clients/blue-mount.png", hasWordmark: true },
+  { id: "btw", name: "BTW", logoUrl: "/images/clients/btw.png", hasWordmark: true },
+  { id: "hira-sweets", name: "Hira Sweets", logoUrl: "/images/clients/hira-sweets.png", hasWordmark: true },
+  { id: "bikanervala", name: "Bikanervala", logoUrl: "/images/clients/bikanervala.png", hasWordmark: true },
+  { id: "haldirams", name: "Haldiram's", logoUrl: "/images/clients/haldirams.png", hasWordmark: true },
+  { id: "delhi-flour-mills", name: "Delhi Flour Mills", logoUrl: "/images/clients/delhi-flour-mills.png", hasWordmark: true },
+  // Sheet 4 — EPC, Pharma, Agribusiness & Consumer
+  { id: "larsen-toubro", name: "Larsen & Toubro", logoUrl: "/images/clients/larsen-toubro.png", hasWordmark: true },
+  { id: "somany", name: "Somany", logoUrl: "/images/clients/somany.png", hasWordmark: true },
+  { id: "vivo", name: "Vivo", logoUrl: "/images/clients/vivo.png", hasWordmark: true },
+  { id: "alchem", name: "Alchem", logoUrl: "/images/clients/alchem.png", hasWordmark: true },
+  { id: "ranbaxy", name: "Ranbaxy", logoUrl: "/images/clients/ranbaxy.png", hasWordmark: true },
+  { id: "iffco", name: "IFFCO", logoUrl: "/images/clients/iffco.png", hasWordmark: true },
+  { id: "eveready", name: "Eveready", logoUrl: "/images/clients/eveready.png", hasWordmark: true },
+  { id: "agarwal-movers", name: "Agarwal Movers Group", logoUrl: "/images/clients/agarwal-movers.png", hasWordmark: true },
+  { id: "hawkins", name: "Hawkins", logoUrl: "/images/clients/hawkins.png", hasWordmark: true },
+  { id: "rasi-seeds", name: "Rasi Seeds", logoUrl: "/images/clients/rasi-seeds.png", hasWordmark: true },
+  { id: "shriram", name: "Shriram", logoUrl: "/images/clients/shriram.png", hasWordmark: true },
+  { id: "modi-dairy", name: "Modi Dairy", logoUrl: "/images/clients/modi-dairy.png", hasWordmark: true },
+  { id: "avery-india", name: "Avery India Limited", logoUrl: "/images/clients/avery-india.png", hasWordmark: true },
+  // Sheet 5 — Retail, Apparel, Research & Industrials
+  { id: "lesso", name: "Lesso", logoUrl: "/images/clients/lesso.png", hasWordmark: true },
+  { id: "alpine", name: "Alpine", logoUrl: "/images/clients/alpine.png", hasWordmark: true },
+  { id: "jay", name: "Jay", logoUrl: "/images/clients/jay.png", hasWordmark: true },
+  { id: "major-brands", name: "Major Brands", logoUrl: "/images/clients/major-brands.png", hasWordmark: true },
+  { id: "teri", name: "TERI", logoUrl: "/images/clients/teri.png", hasWordmark: true },
+  { id: "tecumseh", name: "Tecumseh", logoUrl: "/images/clients/tecumseh.png", hasWordmark: true },
+  { id: "unicure", name: "Unicure", logoUrl: "/images/clients/unicure.png", hasWordmark: true },
+  { id: "spectra-fashions", name: "Spectra Fashions", logoUrl: "/images/clients/spectra-fashions.png", hasWordmark: true },
+  { id: "replika", name: "Replika", logoUrl: "/images/clients/replika.png", hasWordmark: true },
+  { id: "b-brand", name: "B", logoUrl: "/images/clients/b-brand.png", hasWordmark: true },
+  { id: "aura-cosmetics", name: "Aura Cosmetics", logoUrl: "/images/clients/aura-cosmetics.png", hasWordmark: true },
+  { id: "fabindia", name: "Fabindia", logoUrl: "/images/clients/fabindia.png", hasWordmark: true },
+  // Sheet 6 — Banking, Electronics, Projects & Polymers
+  { id: "shiv-naresh", name: "Shiv-Naresh", logoUrl: "/images/clients/shiv-naresh.png", hasWordmark: true },
+  { id: "au-small-finance-bank", name: "AU Small Finance Bank", logoUrl: "/images/clients/au-small-finance-bank.png", hasWordmark: true },
+  { id: "pg-electroplast", name: "PG Electroplast", logoUrl: "/images/clients/pg-electroplast.png", hasWordmark: true },
+  { id: "wanfeng-auto", name: "Wanfeng Auto", logoUrl: "/images/clients/wanfeng-auto.png", hasWordmark: true },
+  { id: "tata-projects", name: "Tata Projects", logoUrl: "/images/clients/tata-projects.png", hasWordmark: true },
+  { id: "voltas", name: "Voltas", logoUrl: "/images/clients/voltas.png", hasWordmark: true },
+  { id: "harmony-plastics", name: "Harmony Plastics", logoUrl: "/images/clients/harmony-plastics.png", hasWordmark: true },
+  { id: "sun-polytex", name: "Sun Polytex", logoUrl: "/images/clients/sun-polytex.png", hasWordmark: true },
+  { id: "mewar-polytex", name: "Mewar Polytex", logoUrl: "/images/clients/mewar-polytex.png", hasWordmark: true },
+  // Sheet 7 — Government, Defence & Public Sector Undertakings
+  { id: "cpwd", name: "CPWD", logoUrl: "/images/clients/cpwd.png", hasWordmark: true },
+  { id: "indian-air-force", name: "Indian Air Force", logoUrl: "/images/clients/indian-air-force.png", hasWordmark: true },
+  { id: "gail", name: "GAIL", logoUrl: "/images/clients/gail.png", hasWordmark: true },
+  { id: "oil-india", name: "Oil India Limited", logoUrl: "/images/clients/oil-india.png", hasWordmark: true },
+  { id: "drdo", name: "DRDO", logoUrl: "/images/clients/drdo.png", hasWordmark: true },
+  { id: "indianoil", name: "IndianOil", logoUrl: "/images/clients/indianoil.png", hasWordmark: true },
+  { id: "engineers-india", name: "Engineers India Limited", logoUrl: "/images/clients/engineers-india.png", hasWordmark: true },
 ];
 
 export const HERO_MEDIA = {
@@ -158,7 +152,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   "All",
   "Racking & Mezzanines",
   "High-Density & Automated",
-  "Specialized & Material Handling",
+  "Specialized Storage",
 ];
 
 export const STORAGE_PRODUCTS: StorageProduct[] = [
@@ -211,7 +205,7 @@ export const STORAGE_PRODUCTS: StorageProduct[] = [
     subTypes: [
       "Cantilever Racking System",
       "Automobile Cantilever Rack",
-      "Material Handling Cantilever Rack",
+      "Heavy-Duty Cantilever Rack",
     ],
     description:
       "Cantilever racks manufactured by us are used for storing of long, circular or irregular shaped goods.",
@@ -285,7 +279,7 @@ export const STORAGE_PRODUCTS: StorageProduct[] = [
   {
     id: "tissue-culture-rack",
     name: "Tissue Culture Rack",
-    category: "Specialized & Material Handling",
+    category: "Specialized Storage",
     loadCapacity: "Biotech & Agri Grade",
     specHighlight: "Lighting, darkroom & mobile",
     subTypes: [
@@ -301,7 +295,7 @@ export const STORAGE_PRODUCTS: StorageProduct[] = [
   {
     id: "metal-bin",
     name: "Metal Bin",
-    category: "Specialized & Material Handling",
+    category: "Specialized Storage",
     loadCapacity: "1 Ton & 2 Ton Capacities",
     specHighlight: "Stackable & crane-liftable",
     subTypes: ["1 Ton Bin", "Stacking Bin", "2 Ton Bin"],
@@ -313,7 +307,7 @@ export const STORAGE_PRODUCTS: StorageProduct[] = [
   {
     id: "worker-locker-storewell",
     name: "Worker Locker & Office Storewell",
-    category: "Specialized & Material Handling",
+    category: "Specialized Storage",
     loadCapacity: "Scratch & Corrosion Resistant",
     specHighlight: "Secure locking & long life",
     subTypes: ["Industrial Worker Locker", "Office Storewell Cabinet"],
@@ -325,7 +319,7 @@ export const STORAGE_PRODUCTS: StorageProduct[] = [
   {
     id: "cable-tray",
     name: "Cable Tray",
-    category: "Specialized & Material Handling",
+    category: "Specialized Storage",
     loadCapacity: "Custom Industrial Routing",
     specHighlight: "Perforated, ladder & raceway",
     subTypes: ["Perforated Cable Tray", "Ladder Type Cable Tray", "Raceway"],
@@ -337,7 +331,7 @@ export const STORAGE_PRODUCTS: StorageProduct[] = [
   {
     id: "automobile-workshop-storage",
     name: "Automobile Workshop & Body Parts Storage",
-    category: "Specialized & Material Handling",
+    category: "Specialized Storage",
     loadCapacity: "OEM & Dealership Grade",
     specHighlight: "Body parts & accessories",
     subTypes: [
@@ -354,87 +348,87 @@ export const STORAGE_PRODUCTS: StorageProduct[] = [
 
 export const INDUSTRIES_SERVED: IndustryItem[] = [
   {
-    id: "logistics",
-    name: "Warehouses, Airlines & Cargo Stations",
+    id: "chemical",
+    name: "Chemical Industry",
     description:
-      "High-bay pallet racking, FIFO material flow lanes, and dock levelers built for rapid cargo handling and high-throughput distribution.",
-    systems: "Pallet & Long Span Racks, FIFO Racks, Dock Levelers",
-    imageUrl: "/images/industries/warehouses-cargo.jpg",
-    imageAlt: "Warehouses, airlines and cargo station storage",
+      "Corrosion-resistant heavy-duty pallet racking and drum storage systems engineered for safe chemical drums, IBC totes, and bulk raw materials.",
+    systems: "Selective Pallet Racking, Heavy Duty Racks, Metal Pallets",
+    imageUrl: "/images/industries/chemical-industry.jpg",
+    imageAlt: "Chemical industry warehouse pallet racking",
   },
   {
-    id: "manufacturing",
-    name: "Factories & Industrial Plants",
+    id: "apparel",
+    name: "Apparel Industry",
     description:
-      "Heavy-duty die mould racks, crane-liftable 1 & 2 ton metal bins, perforated/ladder cable trays, and goods/scissor lifts.",
-    systems: "Die Mould Racks, Metal Bins, Cable Trays, Goods Lifts",
-    imageUrl: "/images/industries/factories-plants.jpg",
-    imageAlt: "Manufacturing factory industrial storage",
+      "High-density multi-tier shelving, long-span garment racks, and mezzanine floors designed for seasonal SKU sorting and textile distribution.",
+    systems: "Multi-Tier Racking, Long Span Racking, Mezzanine Floors",
+    imageUrl: "/images/industries/apparel-industry.jpg",
+    imageAlt: "Apparel industry garment and textile storage racking",
   },
   {
-    id: "automotive",
-    name: "Automobile Workshops & OEMs",
+    id: "food",
+    name: "Food Industry",
     description:
-      "Specialized slotted angle compartments, body-parts racks, and cantilever systems tailored for automotive service centers and spare parts.",
-    systems: "Automobile Parts Storage, Cantilever, Slotted Angle",
-    imageUrl: "/images/industries/automobile-workshops.jpg",
-    imageAlt: "Automobile workshop and OEM parts storage",
+      "Hygienic, high-throughput FIFO flow racks, drive-in cold-storage racking, and galvanized pallet systems built for rapid batch rotation.",
+    systems: "Bins Flow / FIFO Rack, Drive-In Pallet Racking, Metal Pallets",
+    imageUrl: "/images/industries/food-industry.jpg",
+    imageAlt: "Food industry distribution warehouse racking",
   },
   {
-    id: "ecommerce",
-    name: "Supermarkets, Showrooms & Shops",
+    id: "electrical",
+    name: "Electrical Industry",
     description:
-      "Two-tier shelving systems, modular mezzanine floors, and long-span racks designed for high-SKU retail and back-of-house stock.",
-    systems: "Two Tier Racks, Mezzanine Floors, Long Span Racks",
-    imageUrl: "/images/industries/supermarkets-retail.jpg",
-    imageAlt: "Supermarket and showroom distribution storage",
+      "Structured heavy-duty racking, cable-reel storage, perforated/ladder cable trays, and compartmentalized bins for switchgear and components.",
+    systems: "Heavy Duty Racks, Cable Trays, Metal Bins, Cantilever Racking",
+    imageUrl: "/images/industries/electrical-industry.jpg",
+    imageAlt: "Electrical equipment and components warehouse racking",
   },
   {
-    id: "institutions",
-    name: "Hospitals, Hotels, Banks & Libraries",
+    id: "furniture",
+    name: "Furniture Industry",
     description:
-      "Space-saving mobile compactors, dust-free archive storage, worker lockers, and corrosion-resistant office storewells.",
-    systems: "Mobile Compactors, Worker Lockers, Office Storewells",
-    imageUrl: "/images/industries/institutions-archives.jpg",
-    imageAlt: "Institutional archive and commercial storage",
+      "Wide-span and cantilever racking systems tailored for oversized flat-packs, timber panels, upholstery rolls, and finished furniture stock.",
+    systems: "Cantilever Racking, Long Span Racking, Mezzanine Floors",
+    imageUrl: "/images/industries/furniture-industry.jpg",
+    imageAlt: "Furniture manufacturing and distribution warehouse racking",
   },
   {
-    id: "heavy-industry",
-    name: "Heavy Engineering & Steel",
+    id: "logistics-supply-chain",
+    name: "Logistics Supply Chain",
     description:
-      "Cantilever racks for long and circular steel goods alongside heavy-duty multi-tier racking for manufacturing plants.",
-    systems: "Cantilever Racks, Heavy Duty Racks, Pallet Racking",
-    imageUrl: "/images/industries/biotech-heavy-steel.jpg",
-    imageAlt: "Heavy engineering and steel industrial storage",
+      "High-bay selective pallet racking, radio shuttle systems, and push-back lanes engineered for high-velocity 3PL and fulfillment hubs.",
+    systems: "Selective Pallet Racking, Radio Pallet Shuttle, Push-Back Racking",
+    imageUrl: "/images/industries/logistics-supply-chain.jpg",
+    imageAlt: "Logistics supply chain high-bay warehouse racking",
   },
 ];
 
 export const KEY_METRICS = [
-  { value: "Est. 1966", label: "Nearly 60 Years of Excellence" },
+  { value: "Custom Solutions", label: "Tailored Storage Engineering" },
   { value: "14+", label: "Core Storage Product Lines" },
-  { value: "MS & SS", label: "Mild & Stainless Steel Grade" },
+  { value: "MS Grade", label: "Mild Steel (MS) Construction" },
   { value: "CNC", label: "Bending, Shearing & Power Press" },
 ];
 
 export const WHY_CHOOSE_PILLARS = [
   {
-    title: "Established Heritage Since 1966",
+    title: "Precision Engineering",
     description:
-      "MEK Structural Engineering Pvt. Ltd. is a renowned manufacturer, supplier, and exporter of industrial storage systems and material handling equipment.",
+      "Carefully designed storage systems tailored to your warehouse layout and operational requirements.",
   },
   {
     title: "Advanced CNC Manufacturing",
     description:
-      "Fabricated using CNC Bending Machines, CNC Shearing Machines, and Power Presses with mild steel and stainless steel from reliable vendors.",
+      "Precision fabrication processes focused on consistency, quality, and reliable performance.",
   },
   {
-    title: "Storage + Material Handling",
+    title: "Customized Storage Solutions",
     description:
-      "Beyond racking and mezzanine floors, we supply Goods Lifts, Scissor Lifts, Dock Levelers, and Industrial Cable Trays.",
+      "Flexible racking and storage configurations designed around different industrial applications.",
   },
   {
-    title: "Multi-Sector Customization",
+    title: "End-to-End Project Support",
     description:
-      "Custom-engineered for warehouses, factories, workshops, supermarkets, hospitals, hotels, banks, libraries, airlines, and cargo stations.",
+      "Support throughout planning, manufacturing, installation, and after-sales service.",
   },
 ];

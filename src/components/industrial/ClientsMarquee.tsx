@@ -2,25 +2,58 @@ import { OUR_CLIENTS, type ClientItem } from "@/data/industrial-storage";
 
 function ClientLogoCard({ client }: { client: ClientItem }) {
   return (
-    <div className="flex h-16 shrink-0 items-center justify-center gap-2.5 rounded-lg border border-border/80 bg-card px-5 shadow-2xs transition-colors hover:border-accent/50">
+    <div
+      title={client.name}
+      className="flex h-20 w-44 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-white px-4 py-2.5 shadow-2xs transition-all hover:border-accent/50 hover:shadow-sm"
+    >
       <img
         src={client.logoUrl}
         alt={client.name}
         loading="lazy"
-        className={
-          client.hasWordmark ? "h-9 w-auto max-w-[140px] object-contain" : "h-7 w-7 object-contain"
-        }
+        decoding="async"
+        className="max-h-14 max-w-[144px] w-auto object-contain"
       />
-      {!client.hasWordmark && (
-        <span className="font-display text-sm font-bold tracking-tight text-foreground">
-          {client.name}
-        </span>
-      )}
+    </div>
+  );
+}
+
+function MarqueeTrack({
+  clients,
+  reverse = false,
+}: {
+  clients: ClientItem[];
+  reverse?: boolean;
+}) {
+  return (
+    <div className="relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-background/90 to-transparent sm:w-24" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-background/90 to-transparent sm:w-24" />
+
+      <div
+        className={`${
+          reverse ? "animate-client-marquee-reverse" : "animate-client-marquee"
+        } flex items-center gap-4 py-1`}
+      >
+        <div className="flex shrink-0 items-center gap-4">
+          {clients.map((client) => (
+            <ClientLogoCard key={client.id} client={client} />
+          ))}
+        </div>
+        <div className="flex shrink-0 items-center gap-4" aria-hidden="true">
+          {clients.map((client) => (
+            <ClientLogoCard key={`${client.id}-dup`} client={client} />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
 
 export function ClientsMarquee() {
+  const midpoint = Math.ceil(OUR_CLIENTS.length / 2);
+  const firstRowClients = OUR_CLIENTS.slice(0, midpoint);
+  const secondRowClients = OUR_CLIENTS.slice(midpoint);
+
   return (
     <section
       aria-label="Our Clients"
@@ -33,23 +66,10 @@ export function ClientsMarquee() {
         </p>
       </div>
 
-      {/* Infinite sliding marquee row */}
-      <div className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-background/90 to-transparent sm:w-24" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-background/90 to-transparent sm:w-24" />
-
-        <div className="animate-client-marquee flex items-center gap-4 py-1">
-          <div className="flex shrink-0 items-center gap-4">
-            {OUR_CLIENTS.map((client) => (
-              <ClientLogoCard key={client.id} client={client} />
-            ))}
-          </div>
-          <div className="flex shrink-0 items-center gap-4" aria-hidden="true">
-            {OUR_CLIENTS.map((client) => (
-              <ClientLogoCard key={`${client.id}-dup`} client={client} />
-            ))}
-          </div>
-        </div>
+      {/* Dual infinite sliding marquee rows showcasing the full client roster */}
+      <div className="space-y-4">
+        <MarqueeTrack clients={firstRowClients} />
+        <MarqueeTrack clients={secondRowClients} reverse />
       </div>
     </section>
   );
